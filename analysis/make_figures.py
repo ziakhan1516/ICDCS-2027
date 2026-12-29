@@ -98,8 +98,8 @@ def boundary():
     """Expected F1 of a read policy as the share of conflicts whose newer claim is false goes from 0 to 1."""
     fig, axes = plt.subplots(1, 2, figsize=(3.45, 1.85), sharey=True, gridspec_kw={"wspace": 0.12})
     V = {**M, **U}; f1 = lambda r: V["arm:" + r]["f1"]
-    for ax, title, v, at in ((axes[0], "(a) graph", "", {"surface": (0.19, 0.325, "center"), "adjudicator": (0.13, 0.475, "left")}),
-                             (axes[1], "(b) vector", "v", {"surface": (0.13, 0.285, "center"), "adjudicator": (0.23, 0.385, "left")})):
+    for ax, title, v, at in ((axes[0], "(a) graph", "", {"surface": (0.045, 0.255, "left"), "adjudicator": (0.09, 0.530, "left")}),
+                             (axes[1], "(b) vector", "v", {"surface": (0.11, 0.450, "left"), "adjudicator": (0.03, 0.245, "left")})):
         for yv in (.1, .2, .3, .4, .5):
             ax.axhline(yv, color=GRID, lw=0.5, zorder=0.5)
         for arm, c, ls in (("collapse", ORANGE, (0, (4, 1.6))), ("surface", GREEN, (0, (1.2, 1.0))), ("adjudicator", BLUE, "-")):
@@ -108,7 +108,9 @@ def boundary():
             if arm != "collapse":
                 x = U["even:" + ("graph" if not v else "vector") + (" surface" if arm == "surface" else " adjudicator")]["share"]; y = y0 + x * (y1 - y0)
                 ax.plot([x], [y], "o", ms=4.6, mfc="white", mec=c, mew=1.1, zorder=5)
-                ax.text(*at[arm][:2], f"{100 * x:.0f}\\%", fontsize=7.6, color=INK, ha=at[arm][2], va="center")
+                tx, ty, ha = at[arm]; up = 1 if ty > y else -1
+                ax.plot([x, x], [y + up * 0.018, ty - up * 0.024], color=c, lw=0.7, zorder=2.5)  # leader from the circle to its label
+                ax.text(tx, ty, f"{arm} {100 * x:.0f}\\%", fontsize=7.4, color=INK, ha=ha, va="center", zorder=6)
         ax.set_xlim(0, 1); ax.set_ylim(0, 0.55); ax.set_xticks([0, .5, 1], ["0", "50", "100"]); ax.set_yticks([0, .1, .2, .3, .4, .5], ["0", "0.1", "0.2", "0.3", "0.4", "0.5"])
         ax.set_title(title, fontsize=7.8, color=INK, loc="left", pad=4)
     axes[0].set_ylabel("expected F1", labelpad=3); axes[1].tick_params(axis="y", length=0)
