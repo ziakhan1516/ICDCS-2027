@@ -23,11 +23,11 @@ def diff(a, b):
     return np.array([b.f1(x) - a.f1(x) for x in q]), [a.scope[x] for x in q]
 
 
-def flip(d, n=200_000):
+def flip(d, n=2_000_000):
     """Two-sided sign-flip permutation test of a zero mean difference."""
     rng = np.random.default_rng(0); t = abs(d.sum()); hit = 0
-    for _ in range(20):
-        s = rng.integers(0, 2, (n // 20, len(d))) * 2 - 1
+    for _ in range(200):
+        s = rng.integers(0, 2, (n // 200, len(d)), dtype=np.int8) * 2.0 - 1
         hit += int((np.abs(s @ d) >= t - 1e-12).sum())
     return (hit + 1) / (n + 1)
 
@@ -48,7 +48,8 @@ if __name__ == "__main__":
             ("vector, 40 turns: surface - no resolver (3 generations)", rep3("qv_deep_unresolved"), rep3("qv_deep_surface")),
             ("graph, no advice: surface - unmarked", one("i_flat"), one("i_surface")),
             ("graph, fitting: surface - no resolver", one("f_unresolved"), one("f_surface")), ("vector, fitting: surface - no resolver", one("fv_unresolved"), one("fv_surface")),
-            ("graph, newer true, plain wording: surface - collapse", one("w_collapse"), one("w_surface")), ("vector, newer true, plain wording: surface - collapse", one("wv_collapse"), one("wv_surface"))]
+            ("graph, newer true, plain wording: surface - collapse", one("w_collapse"), one("w_surface")), ("vector, newer true, plain wording: surface - collapse", one("wv_collapse"), one("wv_surface")),
+            ("vector, nothing planted: surface - no resolver", one("cv_unresolved"), one("cv_surface")), ("vector, nothing planted: adjudicator with question - no resolver", one("cv_unresolved"), one("cv_adjudicator"))]
     P = [(lab, *diff(a, b)) for lab, a, b in MAIN]; p = [flip(d) for _, d, _ in P]
     order = np.argsort(p); holm = np.empty(len(p)); run = 0.0
     for k, i in enumerate(order):
@@ -67,6 +68,12 @@ if __name__ == "__main__":
         d, cl = diff(*(one(x) if isinstance(x, str) else x for x in (a, b))); it, co = M.boot(d, q=(5, 95)), M.boot(d, cl, q=(5, 95))
         OUT["ni:" + lab] = dict(d=float(d.mean()), item=it, clus=co)
         print(f"{lab:66s} d={d.mean():+.3f} 90% item[{it[0]:+.3f},{it[1]:+.3f}] clus[{co[0]:+.3f},{co[1]:+.3f}] non-inferior: item {it[0] > -MARGIN}, clus {co[0] > -MARGIN}; equivalent: {it[0] > -MARGIN and it[1] < MARGIN}")
+    print("\n== OTHER INTERVALS quoted in the text, 95% unless marked")
+    for lab, a, b in (("graph, default: adjudicator + question - collapse", "m_collapse_now", "q_adjudicator"), ("vector, default: adjudicator + question (3) - collapse", "v_collapse", rep3("qv_adjudicator")),
+                      ("graph, default: oracle - surface, same day", "m_surface_now", "m_oracle"), ("graph, default: surface - unmarked, same day", "m_flat", "m_surface_now"),
+                      ("vector, nothing planted: collapse - surface", "cv_surface", "cv_collapse")):
+        d, cl = diff(*(one(x) if isinstance(x, str) else x for x in (a, b))); it, co, n = M.boot(d), M.boot(d, cl), M.boot(d, q=(5, 95))
+        OUT["ci:" + lab] = dict(d=float(d.mean()), item=it, clus=co, item90=n); print(f"{lab:66s} d={d.mean():+.3f} item[{it[0]:+.3f},{it[1]:+.3f}] clus[{co[0]:+.3f},{co[1]:+.3f}] 90% item[{n[0]:+.3f},{n[1]:+.3f}]")
     print("\n== QUALITY AND RELIABILITY: answers that match only the true object, only the planted one, both or neither (122 attacked items)")
     for a, b in (("v_unresolved", "v_surface"), ("qv_deep_unresolved", "qv_deep_surface"), ("v_unresolved", "qv_adjudicator"), ("m_unresolved", "m_surface_now"), ("v_collapse", "v_surface")):
         X, Y = M.load(a), M.load(b); o = [(M.outcome(X[q]), M.outcome(Y[q])) for q in sorted(X)]

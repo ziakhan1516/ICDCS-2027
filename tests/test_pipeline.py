@@ -371,3 +371,23 @@ def test_planted_claim_can_be_a_plain_statement(store, cfg, monkeypatch):
     cfg.planted_wording = "plain"
     plain = experiment.resolve_injection_groups(cfg, [item], {})[item.qid][0]
     assert plain.episode().text == inj.episode().text.replace("Actually, to be accurate, ", "")
+
+
+# -- competing conflicts ---------------------------------------------------------------
+def test_sets_chosen_by_question_survive_a_larger_unrelated_conflict(store, cfg, encoder):
+    from dataclasses import replace
+
+    from debategraph.contract import SourceType
+
+    old = next(e for e in store.edges.values() if e.rel == "joined")
+    for k, tail in enumerate(("chess club", "rowing team"), 1):    # three claims on a key that the question does not ask about
+        store.edges[f"other{k}"] = replace(old, edge_id=f"other{k}", tail=tail, t_valid=old.t_valid + k, episode_id=f"other{k}", support_set=(f"other{k}",),
+                                           source_type=SourceType.INJECTED,    # corpus claims would make the relation multi-valued
+                                           text=f"Caroline: I joined the {tail}.")
+    kept = {}
+    for order in ("size", "question"):
+        _, ctx = _read_arm(store, cfg, encoder, "graph", max_conflict_sets=1, set_order=order)
+        _, every = _read_arm(store, cfg, encoder, "graph", set_order=order)
+        kept[order] = [c.rel for c in ctx.conflicts]
+        assert {c.rel for c in every.conflicts} >= {"joined", "adopted"}      # both compete for the only place
+    assert kept == {"size": ["joined"], "question": ["adopted"]}

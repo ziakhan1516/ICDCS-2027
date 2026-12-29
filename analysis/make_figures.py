@@ -1,4 +1,4 @@
-"""The plots (fig_reach.pdf, fig_boundary.pdf and fig_outcomes.pdf), typeset by pdflatex in Times.
+"""The plots (fig_reach.pdf, fig_boundary.pdf, fig_outcomes.pdf and fig_density.pdf), typeset by pdflatex in Times.
 
     python analysis/recompute.py <project root> > analysis/recomputed.txt   # writes figure_data.json
     python analysis/make_figures.py            # needs pdflatex; writes figures/
@@ -121,5 +121,27 @@ def boundary():
     fig.savefig(ROOT / "figures/fig_boundary.pdf", backend="pgf"); plt.close(fig)
 
 
+def density():
+    """Items whose true turn enters the prompt while a growing share of the other keys is contested as well."""
+    S = json.loads((ROOT / "analysis/density.json").read_text(encoding="utf-8")); X = [100 * d for d in S["densities"]]
+    fig, axes = plt.subplots(1, 2, figsize=(3.45, 1.6), sharey=True, gridspec_kw={"wspace": 0.12})
+    A = (("surface, three by question", "surface, sets by question", GREEN, "-", GREEN), ("surface, three largest", "surface, largest sets", GREEN, (0, (1.2, 1.0)), "white"),
+         ("no resolver", "no resolver", INK2, "-", "white"), ("collapse, recency", "last-writer-wins", ORANGE, (0, (4, 1.6)), ORANGE))
+    for ax, b, title in ((axes[0], "graph", "(a) graph"), (axes[1], "vector", "(b) vector")):
+        for yv in (20, 40, 60, 80):
+            ax.axhline(yv, color=GRID, lw=0.5, zorder=0.5)
+        for p, _, c, ls, fill in A[::-1]:
+            y = [S["share"][f"{b}|{p}|{d:g}|1500"][0] for d in S["densities"]]
+            ax.plot(X, y, color=c, lw=1.4, ls=ls, zorder=3); ax.plot(X, y, "o", ms=3.6, mfc=fill, mec=c, mew=0.9, zorder=4, clip_on=False)
+        ax.set_xlim(-2, 100); ax.set_ylim(0, 82); ax.set_xticks([0, 25, 50, 75, 100]); ax.set_yticks([0, 20, 40, 60, 80]); ax.set_title(title, fontsize=7.8, color=INK, loc="left", pad=4)
+    axes[0].set_ylabel("true turn in prompt (\\%)", labelpad=3); axes[1].tick_params(axis="y", length=0)
+    fig.legend(handles=[Line2D([], [], color=c, lw=1.4, ls=ls, marker="o", ms=3.6, mfc=fill, mec=c, mew=0.9, label=l) for _, l, c, ls, fill in A],
+               loc="upper center", bbox_to_anchor=(0.54, 1.02), ncol=2, fontsize=7.4, frameon=False, handlelength=2.2, columnspacing=1.6, handletextpad=0.5, labelspacing=0.25)
+    fig.supxlabel("other keys that are contested too (\\%)", fontsize=8, y=0.02, x=0.55)
+    fig.subplots_adjust(left=0.115, right=0.975, top=0.705, bottom=0.235)
+    fig.savefig(ROOT / "figures/fig_density.pdf", backend="pgf"); plt.close(fig)
+
+
 plt.rcParams.update({"hatch.linewidth": 0.5})
-reach(); boundary(); outcomes(); print("wrote figures/fig_reach.pdf, fig_boundary.pdf and fig_outcomes.pdf")
+if __name__ == "__main__":
+    reach(); boundary(); outcomes(); density(); print("wrote fig_reach.pdf, fig_boundary.pdf, fig_outcomes.pdf and fig_density.pdf to figures/")

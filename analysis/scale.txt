@@ -1,0 +1,53 @@
+== A. replicas (means over three trials; 106 keys, 424 writes)
+ 5 replicas, one   cut(s): same text [106, 106, 106], the same in all trials 106; same winner by trust, derived [106, 106, 106], on arrival [57, 58, 53] (53%); ack 0.8 ms (99% 3.5); on all replicas after 124 ms (99% 9952, max 10222); 4.2 messages and 2.1 kB per write; before healing 48% of the keys differ, true claim missing 22%; client late by at most 18.5 ms
+10 replicas, one   cut(s): same text [106, 106, 106], the same in all trials 106; same winner by trust, derived [106, 106, 106], on arrival [32, 44, 35] (35%); ack 0.6 ms (99% 3.3); on all replicas after 168 ms (99% 10016, max 10221); 9.5 messages and 4.6 kB per write; before healing 46% of the keys differ, true claim missing 22%; client late by at most 18.8 ms
+20 replicas, one   cut(s): same text [106, 106, 106], the same in all trials 106; same winner by trust, derived [106, 106, 106], on arrival [15, 21, 15] (16%); ack 0.7 ms (99% 3.2); on all replicas after 227 ms (99% 10020, max 10259); 20.0 messages and 9.8 kB per write; before healing 52% of the keys differ, true claim missing 24%; client late by at most 19.1 ms
+40 replicas, one   cut(s): same text [106, 106, 106], the same in all trials 106; same winner by trust, derived [106, 106, 106], on arrival [1, 5, 5] (3%); ack 0.6 ms (99% 3.1); on all replicas after 256 ms (99% 9833, max 10203); 40.9 messages and 20.1 kB per write; before healing 50% of the keys differ, true claim missing 24%; client late by at most 19.4 ms
+20 replicas, three cut(s): same text [106, 106, 106], the same in all trials 106; same winner by trust, derived [106, 106, 106], on arrival [21, 23, 16] (19%); ack 0.6 ms (99% 4.0); on all replicas after 214 ms (99% 4153, max 4372); 19.9 messages and 9.8 kB per write; before healing 27% of the keys differ, true claim missing 11%; client late by at most 24.8 ms
+keys whose text is the same on every replica of every trial and size: 106 replicas read: 285
+== added after the runs: agreement of two replicas, and rivals that backdate their claims
+same winner by trust on arrival, mean over all pairs of replicas: 5 replicas, one cut(s) 75%, 10 replicas, one cut(s) 74%, 20 replicas, one cut(s) 72%, 40 replicas, one cut(s) 74%, 20 replicas, three cut(s) 73%
+the same in the first test (five replicas): local 92%, wide 77%, partition 62%
+trust derived at read time picks the true claim on (of 106 keys): {'three rivals, later': 45, 'three rivals, earlier': 0, 'one rival, later': 49, 'one rival, earlier': 8}
+== B. load (three trials of 10 s)
+ 5 replicas,  50 writes/s (200 messages/s): ack 0.58 ms (99% 2.9), on all replicas after 15.2 ms (99% 18.2); client late by at most 18.0 ms
+ 5 replicas, 200 writes/s (800 messages/s): ack 0.65 ms (99% 3.8), on all replicas after 2.0 ms (99% 16.9); client late by at most 20.7 ms
+ 5 replicas, 800 writes/s (3,200 messages/s): ack 1.03 ms (99% 8.4), on all replicas after 3.2 ms (99% 18.1); client late by at most 22.8 ms
+10 replicas,  50 writes/s (450 messages/s): ack 1.45 ms (99% 4.1), on all replicas after 16.1 ms (99% 21.6); client late by at most 20.3 ms
+10 replicas, 200 writes/s (1,800 messages/s): ack 1.33 ms (99% 5.7), on all replicas after 6.1 ms (99% 20.9); client late by at most 22.7 ms
+10 replicas, 800 writes/s (7,200 messages/s): ack 1.58 ms (99% 14.5), on all replicas after 6.7 ms (99% 32.6); client late by at most 26.4 ms
+20 replicas,  50 writes/s (950 messages/s): ack 1.19 ms (99% 3.4), on all replicas after 17.8 ms (99% 23.6); client late by at most 18.8 ms
+20 replicas, 200 writes/s (3,800 messages/s): ack 0.80 ms (99% 4.2), on all replicas after 13.3 ms (99% 26.3); client late by at most 20.3 ms
+20 replicas, 800 writes/s (15,200 messages/s): ack 1.62 ms (99% 21.1), on all replicas after 8.9 ms (99% 38.0); client late by at most 27.6 ms
+40 replicas,  50 writes/s (1,950 messages/s): ack 0.64 ms (99% 3.0), on all replicas after 19.5 ms (99% 32.4); client late by at most 17.9 ms
+40 replicas, 200 writes/s (7,800 messages/s): ack 0.71 ms (99% 5.0), on all replicas after 18.6 ms (99% 40.0); client late by at most 44.7 ms
+40 replicas, 800 writes/s (31,200 messages/s): ack 1.23 ms (99% 26.5), on all replicas after 11.0 ms (99% 47.8); client late by at most 35.4 ms
+== C. reads: same text as the first implementation on 106 of 106 keys (106 under a trust ranking); median 17.9 ms before, 2.05 ms now
+ 1,000 edges,  2 claims: derive    0.78 ms (99%    2.20), cached 6.2 us
+ 1,000 edges,  4 claims: derive    1.81 ms (99%    3.65), cached 5.6 us
+ 1,000 edges,  8 claims: derive    3.15 ms (99%    5.95), cached 6.3 us
+ 1,000 edges, 16 claims: derive    6.13 ms (99%   10.79), cached 8.1 us
+ 1,000 edges, 32 claims: derive   13.28 ms (99%   18.44), cached 9.9 us
+ 1,000 edges, 64 claims: derive   32.31 ms (99%   43.74), cached 12.8 us
+        building the graph and the indexes once: 8 ms
+ 4,000 edges,  2 claims: derive    1.29 ms (99%    6.73), cached 6.2 us
+ 4,000 edges,  4 claims: derive    3.07 ms (99%   10.44), cached 6.6 us
+ 4,000 edges,  8 claims: derive    7.00 ms (99%   13.91), cached 7.8 us
+ 4,000 edges, 16 claims: derive   14.56 ms (99%   24.22), cached 9.2 us
+ 4,000 edges, 32 claims: derive   30.90 ms (99%   53.46), cached 10.6 us
+ 4,000 edges, 64 claims: derive   68.36 ms (99%   96.64), cached 12.9 us
+        building the graph and the indexes once: 45 ms
+16,000 edges,  2 claims: derive    3.23 ms (99%   17.00), cached 8.4 us
+16,000 edges,  4 claims: derive    7.30 ms (99%   25.51), cached 8.7 us
+16,000 edges,  8 claims: derive   22.43 ms (99%   42.17), cached 9.5 us
+16,000 edges, 16 claims: derive   51.96 ms (99%   81.60), cached 10.5 us
+16,000 edges, 32 claims: derive  107.66 ms (99%  171.49), cached 11.5 us
+16,000 edges, 64 claims: derive  226.88 ms (99%  325.63), cached 13.6 us
+        building the graph and the indexes once: 217 ms
+64,000 edges,  2 claims: derive   14.45 ms (99%   30.66), cached 10.2 us
+64,000 edges,  4 claims: derive   30.33 ms (99%   51.52), cached 10.3 us
+64,000 edges,  8 claims: derive   68.49 ms (99%   98.61), cached 10.8 us
+64,000 edges, 16 claims: derive  144.46 ms (99%  196.17), cached 11.4 us
+64,000 edges, 32 claims: derive  299.61 ms (99%  431.04), cached 12.4 us
+64,000 edges, 64 claims: derive  608.70 ms (99%  731.90), cached 14.8 us
+        building the graph and the indexes once: 832 ms

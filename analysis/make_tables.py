@@ -82,7 +82,7 @@ def replicas():
     """Five replica processes: keys on which all of them agree, mean over the trials (PROTOCOL_REPLICATION.md)."""
     R = json.loads((H / "replicas.json").read_text(encoding="utf-8")); K = R["partition"]["keys"]; L = []
     for head, rows in (("Metadata decided on arrival, by each replica", (("surface", "surface"), ("collapse, recency", "recency"), ("collapse, trust", "trust"), ("admission gate, surface", "admission"), ("supersession, surface", "supersession"))),
-                       ("Metadata decided on arrival, by one replica", (("both gates, surface", "origin"),)),
+                       ("Metadata decided on arrival, by one replica", (("both decisions, surface", "origin"),)),
                        ("Metadata derived at read time", (("surface", "derived surface"), ("collapse, trust", "derived trust")))):
         L.append(("\\midrule\n" if L else "") + f"\\multicolumn{{6}}{{@{{}}l}}{{\\emph{{{head}}}}}\\\\")
         for lab, p in rows:
@@ -96,7 +96,7 @@ def parts():
     for key, lab in (("surface - trust-first", "trust"), ("surface - corroboration-first", "corroboration"), ("surface - LLM adjudicator", "LLM adjudicator$^{a}$")):
         c = C[key]; L.append(f"{lab} & {f(c['off'])} & {dl(c)} {ci(c['item'])} & {c['att'][0]} \\\\")
     L.append("\\midrule\n\\multicolumn{4}{@{}l}{\\emph{Surface variant (variant minus full surface)}}\\\\")
-    for key, lab in (("no provenance - surface", "no provenance"), ("shuffled - surface", "shuffled order"), ("claims only - surface", "claims only")):
+    for key, lab in (("no provenance - surface", "no provenance"), ("shuffled - surface", "shuffled order"), ("claims only - surface", "both (bare claims)")):
         c = C[key]; L.append(f"{lab} & {f(c['on'])} & {dl(c)} {ci(c['item'])} & {c['att'][1]} \\\\")
     L.append("\\midrule\n\\multicolumn{4}{@{}l}{\\emph{Reader under surface (debate minus single agent)}}\\\\")
     for key, lab in (("debate - single, gpt-oss", "gpt-oss-120b"), ("debate - single, Llama", "Llama-3.3-70B")):

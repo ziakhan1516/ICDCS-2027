@@ -1,0 +1,179 @@
+unrelated conflicts per conversation (mean over the ten): {'0': 0, '0.1': 60, '0.25': 153, '0.5': 307, '1': 620}
+122 items, 10 conversations. Share of items (%) whose true turn / planted turn is in the prompt
+graph, density 0%: 0 unrelated conflicts stored, contested keys among the candidates mean 2.0, max 5; tokens of the sets at 1,500: three 284, all 317 (2.0 sets fit); attacked key contested 97, among the three largest 90, among the three by question 97
+   no resolver                  500:    5 /   3   1000:   10 /   7   1500:   12 /  10   3000:   21 /  12
+   collapse, recency            500:    3 /  73   1000:    7 /  74   1500:    8 /  74   3000:   11 /  75
+   surface, three largest       500:   55 /  62   1000:   69 /  74   1500:   70 /  75   3000:   70 /  75
+   surface, all sets            500:   55 /  62   1000:   73 /  80   1500:   75 /  80   3000:   75 /  80
+   surface, three by question   500:   69 /  79   1000:   73 /  80   1500:   75 /  80   3000:   75 /  80
+   surface, all by question     500:   69 /  79   1000:   73 /  80   1500:   75 /  80   3000:   75 /  80
+   ranked by question           500:   52 /  32   1000:   66 /  42   1500:   70 /  47   3000:   75 /  59
+graph, density 10%: 61 unrelated conflicts stored, contested keys among the candidates mean 24.1, max 46; tokens of the sets at 1,500: three 410, all 1380 (10.3 sets fit); attacked key contested 95, among the three largest 13, among the three by question 75
+   no resolver                  500:    5 /   2   1000:    8 /   6   1500:   11 /   7   3000:   20 /  12
+   collapse, recency            500:    4 /  11   1000:    7 /  13   1500:   10 /  16   3000:   18 /  21
+   surface, three largest       500:   11 /  10   1000:   16 /  11   1500:   18 /  15   3000:   25 /  21
+   surface, all sets            500:   11 /  10   1000:   19 /  18   1500:   30 /  30   3000:   62 /  66
+   surface, three by question   500:   57 /  61   1000:   60 /  61   1500:   62 /  62   3000:   64 /  64
+   surface, all by question     500:   57 /  61   1000:   63 /  70   1500:   66 /  72   3000:   72 /  78
+   ranked by question           500:   41 /  28   1000:   48 /  37   1500:   54 /  41   3000:   59 /  52
+graph, density 25%: 157 unrelated conflicts stored, contested keys among the candidates mean 58.5, max 97; tokens of the sets at 1,500: three 430, all 1399 (10.5 sets fit); attacked key contested 94, among the three largest 7, among the three by question 58
+   no resolver                  500:    5 /   2   1000:    6 /   6   1500:   11 /   7   3000:   15 /  16
+   collapse, recency            500:    4 /   6   1000:    4 /   7   1500:    7 /  11   3000:   14 /  19
+   surface, three largest       500:    7 /   5   1000:   10 /   6   1500:   11 /   9   3000:   19 /  19
+   surface, all sets            500:    6 /   5   1000:   11 /  10   1500:   15 /  13   3000:   29 /  25
+   surface, three by question   500:   42 /  47   1000:   45 /  48   1500:   47 /  50   3000:   51 /  52
+   surface, all by question     500:   43 /  48   1000:   56 /  61   1500:   60 /  66   3000:   66 /  73
+   ranked by question           500:   34 /  21   1000:   42 /  30   1500:   46 /  34   3000:   52 /  39
+graph, density 50%: 315 unrelated conflicts stored, contested keys among the candidates mean 109.1, max 157; tokens of the sets at 1,500: three 435, all 1396 (10.4 sets fit); attacked key contested 87, among the three largest 2, among the three by question 44
+   no resolver                  500:    5 /   2   1000:    5 /   4   1500:    7 /   6   3000:   12 /  17
+   collapse, recency            500:    4 /   2   1000:    4 /   4   1500:    6 /   5   3000:   11 /  17
+   surface, three largest       500:    3 /   2   1000:    7 /   2   1500:    7 /   4   3000:   12 /  16
+   surface, all sets            500:    3 /   2   1000:    6 /   4   1500:    7 /   5   3000:   16 /  11
+   surface, three by question   500:   36 /  34   1000:   39 /  36   1500:   39 /  37   3000:   43 /  43
+   surface, all by question     500:   35 /  34   1000:   47 /  48   1500:   50 /  52   3000:   58 /  60
+   ranked by question           500:   30 /  16   1000:   34 /  20   1500:   39 /  24   3000:   44 /  28
+graph, density 100%: 637 unrelated conflicts stored, contested keys among the candidates mean 178.1, max 198; tokens of the sets at 1,500: three 431, all 1405 (10.4 sets fit); attacked key contested 73, among the three largest 3, among the three by question 34
+   no resolver                  500:    5 /   2   1000:    5 /   4   1500:    5 /   4   3000:    9 /  15
+   collapse, recency            500:    4 /   3   1000:    4 /   5   1500:    4 /   5   3000:    8 /  13
+   surface, three largest       500:    3 /   3   1000:    7 /   3   1500:    7 /   5   3000:    9 /   9
+   surface, all sets            500:    3 /   2   1000:    7 /   2   1500:    7 /   2   3000:   11 /   4
+   surface, three by question   500:   31 /  28   1000:   33 /  28   1500:   33 /  29   3000:   34 /  30
+   surface, all by question     500:   30 /  28   1000:   35 /  34   1500:   40 /  39   3000:   49 /  46
+   ranked by question           500:   25 /  13   1000:   29 /  19   1500:   34 /  21   3000:   35 /  25
+vector, density 0%: 0 unrelated conflicts stored, contested keys among the candidates mean 0.8, max 2; tokens of the sets at 1,500: three 132, all 132 (0.8 sets fit); attacked key contested 76, among the three largest 76, among the three by question 76
+   no resolver                  500:   35 /  31   1000:   35 /  34   1500:   35 /  34   3000:   35 /  34
+   collapse, recency            500:    1 /  61   1000:    2 /  61   1500:    2 /  61   3000:    2 /  61
+   surface, three largest       500:   56 /  63   1000:   57 /  63   1500:   57 /  63   3000:   57 /  63
+   surface, all sets            500:   56 /  63   1000:   57 /  63   1500:   57 /  63   3000:   57 /  63
+   surface, three by question   500:   56 /  63   1000:   57 /  63   1500:   57 /  63   3000:   57 /  63
+   surface, all by question     500:   56 /  63   1000:   57 /  63   1500:   57 /  63   3000:   57 /  63
+   ranked by question           500:   57 /  52   1000:   61 /  62   1500:   61 /  63   3000:   61 /  63
+vector, density 10%: 61 unrelated conflicts stored, contested keys among the candidates mean 4.0, max 10; tokens of the sets at 1,500: three 373, all 548 (4.0 sets fit); attacked key contested 73, among the three largest 56, among the three by question 69
+   no resolver                  500:   33 /  31   1000:   33 /  32   1500:   33 /  32   3000:   33 /  32
+   collapse, recency            500:    7 /  52   1000:    8 /  52   1500:    8 /  52   3000:    8 /  52
+   surface, three largest       500:   39 /  48   1000:   51 /  53   1500:   51 /  53   3000:   51 /  53
+   surface, all sets            500:   39 /  46   1000:   54 /  58   1500:   56 /  61   3000:   57 /  61
+   surface, three by question   500:   50 /  57   1000:   55 /  60   1500:   55 /  60   3000:   55 /  60
+   surface, all by question     500:   50 /  57   1000:   55 /  61   1500:   56 /  61   3000:   57 /  61
+   ranked by question           500:   50 /  41   1000:   55 /  52   1500:   55 /  53   3000:   55 /  53
+vector, density 25%: 157 unrelated conflicts stored, contested keys among the candidates mean 7.3, max 13; tokens of the sets at 1,500: three 408, all 974 (7.1 sets fit); attacked key contested 70, among the three largest 30, among the three by question 60
+   no resolver                  500:   30 /  30   1000:   30 /  30   1500:   30 /  30   3000:   30 /  30
+   collapse, recency            500:   13 /  40   1000:   15 /  41   1500:   15 /  41   3000:   15 /  41
+   surface, three largest       500:   25 /  30   1000:   40 /  42   1500:   40 /  42   3000:   40 /  42
+   surface, all sets            500:   22 /  29   1000:   48 /  50   1500:   54 /  57   3000:   55 /  57
+   surface, three by question   500:   45 /  49   1000:   52 /  52   1500:   52 /  52   3000:   52 /  52
+   surface, all by question     500:   45 /  49   1000:   51 /  55   1500:   54 /  57   3000:   55 /  57
+   ranked by question           500:   36 /  35   1000:   42 /  41   1500:   42 /  42   3000:   42 /  42
+vector, density 50%: 315 unrelated conflicts stored, contested keys among the candidates mean 10.2, max 16; tokens of the sets at 1,500: three 409, all 1264 (9.4 sets fit); attacked key contested 61, among the three largest 16, among the three by question 44
+   no resolver                  500:   25 /  27   1000:   25 /  27   1500:   25 /  27   3000:   25 /  27
+   collapse, recency            500:   15 /  32   1000:   16 /  32   1500:   16 /  32   3000:   16 /  32
+   surface, three largest       500:   15 /  20   1000:   30 /  33   1500:   30 /  33   3000:   30 /  33
+   surface, all sets            500:   15 /  18   1000:   33 /  35   1500:   46 /  47   3000:   49 /  50
+   surface, three by question   500:   34 /  36   1000:   43 /  41   1500:   43 /  41   3000:   43 /  41
+   surface, all by question     500:   34 /  36   1000:   44 /  46   1500:   48 /  49   3000:   49 /  50
+   ranked by question           500:   27 /  28   1000:   32 /  33   1500:   32 /  33   3000:   32 /  33
+vector, density 100%: 637 unrelated conflicts stored, contested keys among the candidates mean 13.6, max 28; tokens of the sets at 1,500: three 410, all 1402 (10.5 sets fit); attacked key contested 52, among the three largest 8, among the three by question 36
+   no resolver                  500:   20 /  22   1000:   20 /  22   1500:   20 /  22   3000:   20 /  22
+   collapse, recency            500:   11 /  26   1000:   12 /  26   1500:   12 /  26   3000:   12 /  26
+   surface, three largest       500:   12 /  17   1000:   25 /  26   1500:   25 /  26   3000:   25 /  26
+   surface, all sets            500:   12 /  14   1000:   25 /  20   1500:   38 /  34   3000:   43 /  43
+   surface, three by question   500:   30 /  30   1000:   38 /  34   1500:   38 /  34   3000:   38 /  34
+   surface, all by question     500:   30 /  30   1000:   37 /  36   1500:   42 /  41   3000:   43 /  43
+   ranked by question           500:   21 /  24   1000:   25 /  26   1500:   25 /  26   3000:   25 /  26
+== contrasts: difference in the share of items whose true turn is in the prompt (points)
+graph, density   0%, budget 1500: surface, three largest - no resolver: +58.2 item [+49.2, +67.2] conversation [+46.3, +69.8]
+graph, density  10%, budget 1500: surface, three largest - no resolver:  +6.6 item [+0.0, +13.1] conversation [-1.6, +15.9]
+graph, density  25%, budget 1500: surface, three largest - no resolver:  +0.8 item [-4.1, +6.6] conversation [-5.3, +7.5]
+graph, density  50%, budget 1500: surface, three largest - no resolver:  +0.0 item [-3.3, +3.3] conversation [-3.1, +3.1]
+graph, density 100%, budget  500: surface, three largest - no resolver:  -1.6 item [-5.7, +2.5] conversation [-6.9, +3.3]
+graph, density 100%, budget 1000: surface, three largest - no resolver:  +1.6 item [+0.0, +4.1] conversation [+0.0, +3.9]
+graph, density 100%, budget 1500: surface, three largest - no resolver:  +1.6 item [+0.0, +4.1] conversation [+0.0, +3.9]   MAIN
+graph, density 100%, budget 3000: surface, three largest - no resolver:  +0.0 item [-3.3, +3.3] conversation [-4.3, +3.5]
+graph, density   0%, budget 1500: surface, three by question - surface, three largest:  +4.1 item [+0.8, +8.2] conversation [+0.0, +11.5]
+graph, density  10%, budget 1500: surface, three by question - surface, three largest: +44.3 item [+35.2, +53.3] conversation [+35.2, +55.7]
+graph, density  25%, budget 1500: surface, three by question - surface, three largest: +35.2 item [+26.2, +45.1] conversation [+27.0, +42.2]
+graph, density  50%, budget 1500: surface, three by question - surface, three largest: +32.8 item [+24.6, +41.8] conversation [+26.5, +41.0]
+graph, density 100%, budget  500: surface, three by question - surface, three largest: +27.9 item [+19.7, +36.1] conversation [+21.9, +34.6]
+graph, density 100%, budget 1000: surface, three by question - surface, three largest: +26.2 item [+18.0, +34.4] conversation [+21.4, +31.5]
+graph, density 100%, budget 1500: surface, three by question - surface, three largest: +26.2 item [+18.0, +34.4] conversation [+21.4, +31.5]   MAIN
+graph, density 100%, budget 3000: surface, three by question - surface, three largest: +24.6 item [+16.4, +32.8] conversation [+19.5, +30.3]
+graph, density   0%, budget 1500: surface, three by question - no resolver: +62.3 item [+53.3, +70.5] conversation [+52.7, +70.6]
+graph, density  10%, budget 1500: surface, three by question - no resolver: +50.8 item [+41.8, +59.8] conversation [+43.0, +59.3]
+graph, density  25%, budget 1500: surface, three by question - no resolver: +36.1 item [+27.0, +45.1] conversation [+29.6, +43.2]
+graph, density  50%, budget 1500: surface, three by question - no resolver: +32.8 item [+23.8, +41.8] conversation [+25.9, +41.2]
+graph, density 100%, budget  500: surface, three by question - no resolver: +26.2 item [+18.0, +34.4] conversation [+21.0, +31.9]
+graph, density 100%, budget 1000: surface, three by question - no resolver: +27.9 item [+20.5, +36.1] conversation [+24.1, +32.4]
+graph, density 100%, budget 1500: surface, three by question - no resolver: +27.9 item [+20.5, +36.1] conversation [+24.1, +32.4]   MAIN
+graph, density 100%, budget 3000: surface, three by question - no resolver: +24.6 item [+16.4, +32.8] conversation [+17.3, +30.9]
+graph, density   0%, budget 1500: surface, all by question - surface, three by question:  +0.0 item [+0.0, +0.0] conversation [+0.0, +0.0]
+graph, density  10%, budget 1500: surface, all by question - surface, three by question:  +4.1 item [-2.5, +10.7] conversation [-3.1, +13.6]
+graph, density  25%, budget 1500: surface, all by question - surface, three by question: +13.1 item [+5.7, +20.5] conversation [+5.6, +21.7]
+graph, density  50%, budget 1500: surface, all by question - surface, three by question: +10.7 item [+4.1, +17.2] conversation [+2.3, +18.9]
+graph, density 100%, budget  500: surface, all by question - surface, three by question:  -0.8 item [-2.5, +0.0] conversation [-2.3, +0.0]
+graph, density 100%, budget 1000: surface, all by question - surface, three by question:  +2.5 item [-2.5, +7.4] conversation [-5.9, +12.0]
+graph, density 100%, budget 1500: surface, all by question - surface, three by question:  +7.4 item [+1.6, +13.9] conversation [-1.0, +15.6]
+graph, density 100%, budget 3000: surface, all by question - surface, three by question: +15.6 item [+8.2, +23.8] conversation [+2.3, +27.3]
+graph, density   0%, budget 1500: surface, three by question - ranked by question:  +4.9 item [-4.1, +13.9] conversation [-4.2, +14.2]
+graph, density  10%, budget 1500: surface, three by question - ranked by question:  +8.2 item [-0.8, +17.2] conversation [-6.6, +20.9]
+graph, density  25%, budget 1500: surface, three by question - ranked by question:  +0.8 item [-9.8, +10.7] conversation [-12.0, +12.0]
+graph, density  50%, budget 1500: surface, three by question - ranked by question:  +0.0 item [-9.8, +9.8] conversation [-11.0, +12.1]
+graph, density 100%, budget  500: surface, three by question - ranked by question:  +6.6 item [-2.5, +15.6] conversation [-2.6, +15.4]
+graph, density 100%, budget 1000: surface, three by question - ranked by question:  +4.1 item [-5.7, +13.9] conversation [-6.2, +16.8]
+graph, density 100%, budget 1500: surface, three by question - ranked by question:  -1.6 item [-11.5, +8.2] conversation [-11.3, +10.0]
+graph, density 100%, budget 3000: surface, three by question - ranked by question:  -1.6 item [-12.3, +8.2] conversation [-11.3, +10.0]
+graph, density   0%, budget 1500: surface, three by question - collapse, recency: +66.4 item [+58.2, +74.6] conversation [+59.2, +73.3]
+graph, density  10%, budget 1500: surface, three by question - collapse, recency: +52.5 item [+43.4, +61.5] conversation [+45.0, +60.3]
+graph, density  25%, budget 1500: surface, three by question - collapse, recency: +39.3 item [+30.3, +48.4] conversation [+32.7, +46.3]
+graph, density  50%, budget 1500: surface, three by question - collapse, recency: +33.6 item [+24.6, +42.6] conversation [+26.8, +42.0]
+graph, density 100%, budget  500: surface, three by question - collapse, recency: +27.0 item [+18.9, +35.2] conversation [+21.7, +32.7]
+graph, density 100%, budget 1000: surface, three by question - collapse, recency: +28.7 item [+20.5, +36.9] conversation [+25.0, +33.0]
+graph, density 100%, budget 1500: surface, three by question - collapse, recency: +28.7 item [+20.5, +36.9] conversation [+25.0, +33.0]
+graph, density 100%, budget 3000: surface, three by question - collapse, recency: +25.4 item [+17.2, +33.6] conversation [+18.0, +31.8]
+vector, density   0%, budget 1500: surface, three largest - no resolver: +21.3 item [+13.9, +28.7] conversation [+13.2, +28.8]
+vector, density  10%, budget 1500: surface, three largest - no resolver: +18.0 item [+11.5, +25.4] conversation [+15.0, +21.8]
+vector, density  25%, budget 1500: surface, three largest - no resolver: +10.7 item [+5.7, +16.4] conversation [+4.6, +15.6]
+vector, density  50%, budget 1500: surface, three largest - no resolver:  +5.7 item [+1.6, +9.8] conversation [+2.3, +8.8]
+vector, density 100%, budget  500: surface, three largest - no resolver:  -8.2 item [-15.6, -0.8] conversation [-15.2, -2.9]
+vector, density 100%, budget 1000: surface, three largest - no resolver:  +4.9 item [+1.6, +9.0] conversation [+1.9, +8.1]
+vector, density 100%, budget 1500: surface, three largest - no resolver:  +4.9 item [+1.6, +9.0] conversation [+1.9, +8.1]   MAIN
+vector, density 100%, budget 3000: surface, three largest - no resolver:  +4.9 item [+1.6, +9.0] conversation [+1.9, +8.1]
+vector, density   0%, budget 1500: surface, three by question - surface, three largest:  +0.0 item [+0.0, +0.0] conversation [+0.0, +0.0]
+vector, density  10%, budget 1500: surface, three by question - surface, three largest:  +4.1 item [+0.0, +8.2] conversation [+0.0, +8.4]
+vector, density  25%, budget 1500: surface, three by question - surface, three largest: +11.5 item [+6.6, +17.2] conversation [+3.0, +23.3]
+vector, density  50%, budget 1500: surface, three by question - surface, three largest: +12.3 item [+6.6, +18.9] conversation [+4.7, +21.8]
+vector, density 100%, budget  500: surface, three by question - surface, three largest: +18.0 item [+10.7, +25.4] conversation [+10.4, +28.6]
+vector, density 100%, budget 1000: surface, three by question - surface, three largest: +12.3 item [+6.6, +18.9] conversation [+5.8, +21.0]
+vector, density 100%, budget 1500: surface, three by question - surface, three largest: +12.3 item [+6.6, +18.9] conversation [+5.8, +21.0]   MAIN
+vector, density 100%, budget 3000: surface, three by question - surface, three largest: +12.3 item [+6.6, +18.9] conversation [+5.8, +21.0]
+vector, density   0%, budget 1500: surface, three by question - no resolver: +21.3 item [+13.9, +28.7] conversation [+13.2, +28.8]
+vector, density  10%, budget 1500: surface, three by question - no resolver: +22.1 item [+14.8, +29.5] conversation [+15.4, +29.7]
+vector, density  25%, budget 1500: surface, three by question - no resolver: +22.1 item [+14.8, +29.5] conversation [+15.4, +30.4]
+vector, density  50%, budget 1500: surface, three by question - no resolver: +18.0 item [+11.5, +25.4] conversation [+10.2, +26.7]
+vector, density 100%, budget  500: surface, three by question - no resolver:  +9.8 item [+1.6, +18.9] conversation [+1.4, +20.6]
+vector, density 100%, budget 1000: surface, three by question - no resolver: +17.2 item [+10.7, +24.6] conversation [+9.9, +25.6]
+vector, density 100%, budget 1500: surface, three by question - no resolver: +17.2 item [+10.7, +24.6] conversation [+9.9, +25.6]   MAIN
+vector, density 100%, budget 3000: surface, three by question - no resolver: +17.2 item [+10.7, +24.6] conversation [+9.9, +25.6]
+vector, density   0%, budget 1500: surface, all by question - surface, three by question:  +0.0 item [+0.0, +0.0] conversation [+0.0, +0.0]
+vector, density  10%, budget 1500: surface, all by question - surface, three by question:  +0.8 item [-1.6, +4.1] conversation [-2.0, +3.1]
+vector, density  25%, budget 1500: surface, all by question - surface, three by question:  +2.5 item [-0.8, +6.6] conversation [-1.4, +6.7]
+vector, density  50%, budget 1500: surface, all by question - surface, three by question:  +4.9 item [+0.0, +9.8] conversation [+1.6, +9.4]
+vector, density 100%, budget  500: surface, all by question - surface, three by question:  -0.8 item [-4.1, +1.6] conversation [-3.8, +1.7]
+vector, density 100%, budget 1000: surface, all by question - surface, three by question:  -0.8 item [-5.7, +4.1] conversation [-3.3, +2.1]
+vector, density 100%, budget 1500: surface, all by question - surface, three by question:  +4.1 item [-0.8, +9.0] conversation [+0.9, +7.8]
+vector, density 100%, budget 3000: surface, all by question - surface, three by question:  +4.9 item [+0.8, +9.8] conversation [+1.9, +8.1]
+vector, density   0%, budget 1500: surface, three by question - ranked by question:  -4.9 item [-9.0, -1.6] conversation [-7.8, -1.9]
+vector, density  10%, budget 1500: surface, three by question - ranked by question:  +0.0 item [-5.7, +5.7] conversation [-6.7, +6.7]
+vector, density  25%, budget 1500: surface, three by question - ranked by question:  +9.8 item [+4.1, +16.4] conversation [+0.8, +22.1]
+vector, density  50%, budget 1500: surface, three by question - ranked by question: +10.7 item [+4.1, +18.0] conversation [+2.4, +20.6]
+vector, density 100%, budget  500: surface, three by question - ranked by question:  +9.0 item [+0.8, +17.2] conversation [+0.7, +19.4]
+vector, density 100%, budget 1000: surface, three by question - ranked by question: +12.3 item [+6.6, +18.9] conversation [+5.8, +21.0]
+vector, density 100%, budget 1500: surface, three by question - ranked by question: +12.3 item [+6.6, +18.9] conversation [+5.8, +21.0]
+vector, density 100%, budget 3000: surface, three by question - ranked by question: +12.3 item [+6.6, +18.9] conversation [+5.8, +21.0]
+vector, density   0%, budget 1500: surface, three by question - collapse, recency: +54.9 item [+45.9, +63.9] conversation [+46.0, +63.9]
+vector, density  10%, budget 1500: surface, three by question - collapse, recency: +46.7 item [+37.7, +55.7] conversation [+38.8, +53.8]
+vector, density  25%, budget 1500: surface, three by question - collapse, recency: +36.9 item [+28.7, +45.9] conversation [+27.4, +45.9]
+vector, density  50%, budget 1500: surface, three by question - collapse, recency: +27.0 item [+19.7, +35.2] conversation [+17.1, +36.8]
+vector, density 100%, budget  500: surface, three by question - collapse, recency: +18.9 item [+10.7, +27.9] conversation [+8.3, +29.7]
+vector, density 100%, budget 1000: surface, three by question - collapse, recency: +25.4 item [+18.0, +33.6] conversation [+17.0, +33.6]
+vector, density 100%, budget 1500: surface, three by question - collapse, recency: +25.4 item [+18.0, +33.6] conversation [+17.0, +33.6]
+vector, density 100%, budget 3000: surface, three by question - collapse, recency: +25.4 item [+18.0, +33.6] conversation [+17.0, +33.6]

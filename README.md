@@ -54,6 +54,15 @@ conflict handling changes F1 by less than 0.01 against plain retrieval.
 partition. Replicas that score or reject claims on arrival diverge. Replicas that keep every claim and
 derive trust at read time return identical text.
 
+`PROTOCOL_SCALE.md` repeats this with 5 to 40 replicas. After one network cut, all replicas agree on a
+trust-ranked winner for 53, 35, 16 and 3% of the keys (5, 10, 20 and 40 replicas) if trust is computed on
+arrival, and return identical text for every key if it is derived at read time.
+
+`PROTOCOL_DENSITY.md` asks what reaches the prompt when unrelated keys are contested as well. A read keeps
+three conflict sets. The default rule keeps the largest (`conflict.set_order: size`), and with a tenth of the
+other keys contested it loses most of the true claims on the graph. Keeping the three sets closest to the
+question (`conflict.set_order: question`) is the better choice for such memories.
+
 ## Contents
 
 | path | what it is |
@@ -66,10 +75,12 @@ derive trust at read time return identical text.
 | `RUNS.md` | every run with its date, configuration and analysis status |
 | `PROTOCOL_MATCHED.md`, `PROTOCOL_BOUNDARY.md`, `PROTOCOL_COVERAGE.md` | arms, contrasts and margin of the follow-up experiments, fixed before they ran |
 | `PROTOCOL_REPLICATION.md` | setup and measures of the test with five replica processes |
+| `PROTOCOL_DENSITY.md`, `PROTOCOL_SCALE.md` | the tests with competing conflicts and with up to 40 replicas, fixed before they ran |
 | `data/debatemem_conflict/` | the planted contradictions (attack sets); `*_fit.json` holds the objects that fit their relation |
 | `data/stores/` | the extracted memory stores: 10 LoCoMo conversations, 100 HotpotQA partitions |
 | `results/<run>/` | 137 runs: `config.json`, `queries.jsonl` (one record per question), `summary.json` |
 | `results_replication/` | 15 trials of the replication test, compressed JSON |
+| `results_density/`, `results_scale/` | logs of the tests with competing conflicts and with up to 40 replicas |
 
 ## Setup
 
@@ -97,16 +108,23 @@ python -X utf8 analysis/robust.py .       > robust.txt         # corrected p-val
 python -X utf8 analysis/budget_check.py . > budget_check.txt   # are conflict sets cut? compare with analysis/budget_check.txt
 python -X utf8 analysis/order.py .        > order.txt          # all 24 delivery orders, one process; compare with analysis/order.txt
 python -X utf8 analysis/replicas.py .     > replicas.txt       # replication test; compare with analysis/replicas.txt
+python -X utf8 analysis/density.py .      > density.txt        # competing conflicts; compare with analysis/density.txt
+python -X utf8 analysis/scale.py .        > scale.txt          # up to 40 replicas, load, read cost; compare with analysis/scale.txt
 python -X utf8 analysis/manifest.py .                          # writes RUNS.md
 python -X utf8 analysis/make_tables.py                         # writes tables/
 python -X utf8 analysis/make_figures.py                        # writes figures/, needs pdflatex
 ```
 
-## Repeat the replication test (no API key)
+## Repeat the replication tests and the test with competing conflicts (no API key)
 
 `analysis/replicas.py . run` starts five replica processes (`debategraph/replication.py`) for each trial, sends
 them 424 writes over TCP and overwrites `results_replication/`. All 15 trials take about 15 minutes; `run partition 0`
 runs a single one. Arrival orders depend on timing, so the counts for decisions on arrival vary a little.
+
+`analysis/scale.py . replicas`, then `load`, `reads` and `arrival`, starts up to 40 processes (`debategraph/scale.py`)
+and overwrites `results_scale/`. It takes about 30 minutes; keep the computer idle, since the times are measured.
+`analysis/density.py . run` rebuilds the prompts at five densities on 14 workers and overwrites `results_density/`
+(about eight minutes).
 
 ## Run the experiments
 

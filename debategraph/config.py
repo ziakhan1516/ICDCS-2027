@@ -135,6 +135,10 @@ class RouterConfig:
 class ConflictConfig:
     surface: bool = True        # False => collapse to single winner (Phase 3 ablation)
     max_conflict_sets: int = 3
+    # Which sets survive that limit, and in which order they are packed.
+    #   size     -- the sets with the most claims first
+    #   question -- the sets most similar to the question first (PROTOCOL_DENSITY.md)
+    set_order: str = "size"
     temporal_validity: bool = True
     # Only treat claims asserted at *different* times as contradictions; same-moment
     # multi-valued relations are elaborations, not disagreements.

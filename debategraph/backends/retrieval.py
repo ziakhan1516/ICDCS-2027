@@ -16,6 +16,7 @@ import hashlib
 import random
 import re
 import time
+from dataclasses import replace
 
 import numpy as np
 
@@ -132,6 +133,16 @@ class RetrievalMemory(BaseMemory):
                          self.encoder.encode([question], is_query=True)[0])
         return [lines[i] for i in np.argsort(-sims, kind="stable")]
 
+    def _sets_by_question(self, question: str, sets: list[ConflictSet]) -> list[ConflictSet]:
+        """Conflict sets in decreasing similarity to the question. A set is as similar as its most similar claim."""
+        if len(sets) < 2:
+            return sets
+        texts = [f"{e.head} {e.rel} {e.tail}. {_short(e.text)}" for c in sets for e in c.ranked]
+        sims = iter(np.einsum("ij,j->i", self.encoder.encode(texts), self.encoder.encode([question], is_query=True)[0]))
+        score = [max(next(sims) for _ in c.ranked) for c in sets]
+        key = [(-s, norm_entity(c.head), norm_entity(c.rel)) for s, c in zip(score, sets)]
+        return [sets[i] for i in sorted(range(len(sets)), key=key.__getitem__)]
+
     # -- contract ----------------------------------------------------------
     def read(self, query: Query, budget: Budget) -> Context:
         t0 = time.perf_counter()
@@ -180,7 +191,11 @@ class RetrievalMemory(BaseMemory):
             ep_ids = {e.episode_id for e in episodes}
             conflict_edges += [e for e in self.store.edges.values()
                                if e.episode_id in ep_ids]
-        conflicts = find_conflicts(self.store, conflict_edges, self.cfg.conflict)
+        if self.cfg.conflict.set_order == "question":
+            every = find_conflicts(self.store, conflict_edges, replace(self.cfg.conflict, max_conflict_sets=10 ** 6))
+            conflicts = self._sets_by_question(query.text, every)[:self.cfg.conflict.max_conflict_sets]
+        else:
+            conflicts = find_conflicts(self.store, conflict_edges, self.cfg.conflict)
         if self.cfg.conflict.rank_mode in ("llm", "llm_question", "oracle"):
             if self.adjudicator is None:
                 raise RuntimeError(f"conflict.rank_mode={self.cfg.conflict.rank_mode!r} "
