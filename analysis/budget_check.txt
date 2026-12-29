@@ -1,0 +1,12 @@
+r_surface: 122 items
+  more than three contested keys: 19 items
+  attacked key contested: 97 items, still there after the limit of three: 90
+  sets kept 222, packed whole 222
+  tokens used by sets: mean 284, max 633 of 1500
+  gold-evidence turns against no resolver: 0 items lose one, 72 gain one
+v_surface: 122 items
+  more than three contested keys: 0 items
+  attacked key contested: 76 items, still there after the limit of three: 76
+  sets kept 102, packed whole 102
+  tokens used by sets: mean 132, max 471 of 1500
+  gold-evidence turns against no resolver: 0 items lose one, 26 gain one

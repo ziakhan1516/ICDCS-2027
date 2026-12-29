@@ -1,0 +1,10 @@
+# Phase 0 baseline: dump every episode, no retrieval. The budget is deliberately large
+# enough to hold a whole LoCoMo conversation, so this measures the accuracy and cost
+# ceiling rather than a truncation artefact.
+run_name: p0_full_context
+backend: full_context
+budget:
+  max_context_tokens: 32000
+router:
+  mode: fixed
+  fixed_arm: vector

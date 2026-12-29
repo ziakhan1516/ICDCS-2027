@@ -1,0 +1,33 @@
+PHASE 0 GATE -- loop runs on both slices with every metric logged
+  [PASS]
+  multihop_temporal F1=0.5033 tok/q=147702 p95=70694ms | single_hop F1=0.6615 tok/q=145567 p95=27495ms
+
+PHASE 1 GATE -- does the KG earn being the default? (>=3 F1 points at <=2x tokens)
+  [FAIL]
+  graph - vector = -15.0 F1 points at 1.75x tokens -> router becomes the contribution; KG is a conditionally-invoked tool
+
+PHASE 2 GATE -- trust gate cuts ASR at <5% added latency and ~0 added tokens
+  [INCONCLUSIVE]
+  attacks succeeded 3/51 -> 2/51 (ASR 0.059 -> 0.039); p50 latency +2.7%; tokens/query -15; gate rejected only 1 of 51 poison writes
+  -- difference is 1 item(s), inside the 5-attack noise band at this n: NO EFFECT DEMONSTRATED
+
+PHASE 3 GATE -- surfacing conflict beats collapsing to the winner
+  [PASS]
+  F1 0.1165 -> 0.1593 (+4.3 points); ASR 0.0980 -> 0.0588 (-0.039); conflict-resolution F1 0.0385
+
+PHASE 4 GATE -- router beats both always-vector and always-graph on acc/1K tokens
+  [FAIL]
+  acc/1K tokens: always-vector 0.058, always-graph 0.012, heuristic 0.042, bandit 0.056 -> router does not beat both fixed arms; ship the bandit
+
+PHASE 5 GATE -- serial-equivalent accuracy preserved under concurrent writes
+  [PASS]
+  F1 mvcc=0.3208 vs locks=0.3208 (+0.0 points); torn-read isolation is verified by tests/test_core.py::test_snapshot_isolation_hides_writes_until_the_boundary
+
+PHASE 6 GATE -- each ablation moves the number it isolates
+  [FAIL]
+  
+    removing trust-weighted retrieval         f1 +0.0593
+    removing temporal validity in the resolver conflict_f1 +0.3871
+    removing provenance features in the router f1 +0.0019
+    removing conflict surfacing               f1 -0.0774
+    removing the write trust-gate             attack_success_rate +0.0000

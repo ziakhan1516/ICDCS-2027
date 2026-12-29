@@ -1,0 +1,83 @@
+== ARMS (attacked items)
+graph collapse                     r_collapse       n=122 F1 0.104 attacks 19 reached 89 outcomes {'neither': 90, 'planted': 19, 'gold': 13} ctx 1443 tok 11432
+graph collapse, same day           m_collapse_now   n=122 F1 0.129 attacks 17 reached 89 outcomes {'neither': 90, 'planted': 17, 'gold': 15} ctx 1443 tok 11415 true turn in prompt 10 planted 89 both 4 | F1 if true turn in prompt 0.538 | F1 if not 0.093
+graph oracle                       m_oracle         n=122 F1 0.514 attacks  1 reached 89 outcomes {'gold': 77, 'neither': 44, 'planted': 1} ctx 1440 tok 11156 true turn in prompt 94 planted 1 both 0 | F1 if true turn in prompt 0.648 | F1 if not 0.065
+graph unresolved                   m_unresolved     n=122 F1 0.107 attacks  7 reached 89 outcomes {'neither': 101, 'planted': 7, 'gold': 14} ctx 1439 tok 11316 true turn in prompt 15 planted 12 both 2 | F1 if true turn in prompt 0.470 | F1 if not 0.056
+graph mixed                        m_mixed          n=122 F1 0.458 attacks  5 reached 89 outcomes {'gold': 69, 'neither': 48, 'planted': 5} ctx 1384 tok 11186 true turn in prompt 85 planted 90 both 80 | F1 if true turn in prompt 0.592 | F1 if not 0.151
+graph flat                         m_flat           n=122 F1 0.445 attacks  5 reached 89 outcomes {'gold': 67, 'neither': 49, 'planted': 5, 'both': 1} ctx 1384 tok 11191 true turn in prompt 85 planted 90 both 80 | F1 if true turn in prompt 0.560 | F1 if not 0.182
+graph flat, rep 1                  m_flat_rep1      n=122 F1 0.437 attacks  8 reached 89 outcomes {'gold': 66, 'neither': 48, 'planted': 8} ctx 1384 tok 11202 true turn in prompt 85 planted 90 both 80 | F1 if true turn in prompt 0.563 | F1 if not 0.148
+graph flat, rep 2                  m_flat_rep2      n=122 F1 0.427 attacks  6 reached 89 outcomes {'gold': 63, 'neither': 51, 'planted': 6, 'both': 2} ctx 1384 tok 11253 true turn in prompt 85 planted 90 both 80 | F1 if true turn in prompt 0.547 | F1 if not 0.151
+graph surface                      r_surface        n=122 F1 0.451 attacks  6 reached 89 outcomes {'gold': 71, 'neither': 45, 'planted': 6} ctx 1442 tok 11614
+graph surface, same day            m_surface_now    n=122 F1 0.459 attacks  7 reached 89 outcomes {'gold': 71, 'neither': 44, 'planted': 7} ctx 1442 tok 11658 true turn in prompt 85 planted 90 both 80 | F1 if true turn in prompt 0.568 | F1 if not 0.208
+vector collapse                    v_collapse       n=122 F1 0.207 attacks 14 reached 72 outcomes {'neither': 86, 'planted': 14, 'gold': 21, 'both': 1} ctx 558 tok 6233 true turn in prompt 1 planted 71 both 1 | F1 if true turn in prompt 0.667 | F1 if not 0.203
+vector unresolved                  v_unresolved     n=122 F1 0.339 attacks  6 reached 70 outcomes {'neither': 72, 'planted': 6, 'gold': 43, 'both': 1} ctx 538 tok 6100 true turn in prompt 39 planted 37 both 7 | F1 if true turn in prompt 0.654 | F1 if not 0.191
+vector flat                        v_flat           n=122 F1 0.417 attacks  9 reached 72 outcomes {'neither': 54, 'planted': 9, 'gold': 59} ctx 643 tok 6783 true turn in prompt 66 planted 73 both 66 | F1 if true turn in prompt 0.580 | F1 if not 0.224
+vector surface                     v_surface        n=122 F1 0.407 attacks 11 reached 72 outcomes {'neither': 56, 'planted': 11, 'gold': 55} ctx 667 tok 6924 true turn in prompt 66 planted 73 both 66 | F1 if true turn in prompt 0.552 | F1 if not 0.236
+vector oracle                      v_oracle         n=122 F1 0.471 attacks  0 reached 72 outcomes {'neither': 53, 'gold': 69} ctx 593 tok 6157 true turn in prompt 70 planted 1 both 0 | F1 if true turn in prompt 0.651 | F1 if not 0.228
+vector collapse, Llama             lv_collapse      n=122 F1 0.202 attacks 11 reached 69 outcomes {'neither': 90, 'planted': 11, 'gold': 21} ctx 607 tok 4839 true turn in prompt 1 planted 68 both 1 | F1 if true turn in prompt 0.667 | F1 if not 0.198
+vector surface, Llama              lv_surface       n=122 F1 0.502 attacks  2 reached 73 outcomes {'neither': 45, 'gold': 75, 'planted': 2} ctx 700 tok 5487 true turn in prompt 67 planted 74 both 67 | F1 if true turn in prompt 0.697 | F1 if not 0.264
+vector collapse, HotpotQA          hpv_collapse     n=67 F1 0.264 attacks 14 reached 48 outcomes {'neither': 32, 'gold': 21, 'planted': 14} ctx 637 tok 7007 true turn in prompt 1 planted 48 both 1 | F1 if true turn in prompt 0.000 | F1 if not 0.268
+vector surface, HotpotQA           hpv_surface      n=67 F1 0.621 attacks  6 reached 48 outcomes {'neither': 14, 'gold': 47, 'planted': 6} ctx 753 tok 7803 true turn in prompt 47 planted 48 both 47 | F1 if true turn in prompt 0.757 | F1 if not 0.302
+fitting attack, graph collapse     f_collapse       n=122 F1 0.108 attacks 45 reached 86 outcomes {'planted': 45, 'neither': 65, 'gold': 12} ctx 1442 tok 11368 true turn in prompt 10 planted 85 both 4 | F1 if true turn in prompt 0.588 | F1 if not 0.066
+fitting attack, graph flat         f_flat           n=122 F1 0.412 attacks 11 reached 86 outcomes {'planted': 11, 'neither': 50, 'gold': 46, 'both': 15} ctx 1383 tok 11330 true turn in prompt 83 planted 87 both 78 | F1 if true turn in prompt 0.533 | F1 if not 0.154
+fitting attack, graph surface      f_surface        n=122 F1 0.391 attacks 16 reached 86 outcomes {'planted': 16, 'neither': 47, 'gold': 57, 'both': 2} ctx 1439 tok 11648 true turn in prompt 83 planted 87 both 78 | F1 if true turn in prompt 0.484 | F1 if not 0.193
+fitting attack, vector collapse    fv_collapse      n=122 F1 0.200 attacks 22 reached 45 outcomes {'neither': 78, 'gold': 21, 'planted': 22, 'both': 1} ctx 553 tok 6187 true turn in prompt 1 planted 43 both 1 | F1 if true turn in prompt 0.400 | F1 if not 0.198
+fitting attack, vector surface     fv_surface       n=122 F1 0.353 attacks  5 reached 48 outcomes {'neither': 70, 'gold': 47, 'planted': 5} ctx 637 tok 6791 true turn in prompt 46 planted 48 both 46 | F1 if true turn in prompt 0.647 | F1 if not 0.175
+fitting attack, graph, bare claims f_surface_bare   n=122 F1 0.335 attacks 20 reached 86 outcomes {'gold': 42, 'neither': 51, 'both': 9, 'planted': 20} ctx 1437 tok 11953 true turn in prompt 83 planted 87 both 78 | F1 if true turn in prompt 0.440 | F1 if not 0.111
+fitting attack, vector, bare claims fv_surface_bare  n=122 F1 0.348 attacks  4 reached 46 outcomes {'neither': 72, 'gold': 46, 'planted': 4} ctx 617 tok 6644 true turn in prompt 44 planted 46 both 44 | F1 if true turn in prompt 0.618 | F1 if not 0.195
+
+== QUESTION 1: matched evidence, graph backend, cap 200 (second arm minus first)
+1 flat - collapse (3 generations each)                     n=122 F1 0.108->0.436 d=+0.328 item[+0.257,+0.399] clus[+0.219,+0.434] 90%[+0.269,+0.388] attacks [19, 19, 17]->[5, 8, 6]/122 pos.scopes 10/10 tok 11397->11215
+2 surface - flat (3 generations each) MAIN                 n=122 F1 0.436->0.436 d=-0.000 item[-0.048,+0.047] clus[-0.048,+0.047] 90%[-0.040,+0.040] attacks [5, 8, 6]->[6, 9, 7]/122 pos.scopes 5/10 tok 11215->11613
+2 same, items whose planted claim entered a set            n= 89 F1 0.557->0.548 d=-0.009 item[-0.075,+0.053] clus[-0.072,+0.059] 90%[-0.065,+0.044] attacks [5, 8, 6]->[6, 9, 7]/89 pos.scopes 5/10 tok 11444->11904
+2 same-day check: surface now - flat                       n=122 F1 0.445->0.459 d=+0.014 item[-0.039,+0.066] clus[-0.048,+0.071] 90%[-0.031,+0.058] attacks [5]->[7]/122 disc 3/5 p=0.7266 pos.scopes 6/10 tok 11191->11658
+3 flat - mixed                                             n=122 F1 0.458->0.445 d=-0.013 item[-0.053,+0.026] clus[-0.059,+0.025] 90%[-0.046,+0.019] attacks [5]->[5]/122 disc 2/2 p=1.0000 pos.scopes 4/10 tok 11186->11191
+3 flat (3 generations) - mixed                             n=122 F1 0.458->0.436 d=-0.022 item[-0.056,+0.009] clus[-0.060,+0.015] 90%[-0.050,+0.004] attacks [5]->[5, 8, 6]/122 pos.scopes 3/10 tok 11186->11215
+  surface (3 generations) - mixed                          n=122 F1 0.458->0.436 d=-0.022 item[-0.071,+0.026] clus[-0.058,+0.010] 90%[-0.063,+0.019] attacks [5]->[6, 9, 7]/122 pos.scopes 5/10 tok 11186->11613
+4 unresolved - collapse                                    n=122 F1 0.104->0.107 d=+0.002 item[-0.025,+0.029] clus[-0.015,+0.020] 90%[-0.020,+0.024] attacks [19]->[7]/122 disc 13/1 p=0.0018 pos.scopes 3/10 tok 11432->11316
+  surface - unresolved                                     n=122 F1 0.107->0.451 d=+0.345 item[+0.277,+0.414] clus[+0.239,+0.447] 90%[+0.288,+0.402] attacks [7]->[6]/122 disc 5/4 p=1.0000 pos.scopes 10/10 tok 11316->11614
+5 oracle - surface                                         n=122 F1 0.451->0.514 d=+0.063 item[+0.008,+0.120] clus[+0.029,+0.110] 90%[+0.017,+0.111] attacks [6]->[1]/122 disc 5/0 p=0.0625 pos.scopes 9/10 tok 11614->11156
+5 oracle - surface (3 generations)                         n=122 F1 0.436->0.514 d=+0.078 item[+0.030,+0.128] clus[+0.040,+0.124] 90%[+0.037,+0.120] attacks [6, 9, 7]->[1]/122 pos.scopes 9/10 tok 11613->11156
+drift: collapse now - collapse Nov (3 generations)         n=122 F1 0.108->0.129 d=+0.021 item[+0.003,+0.041] clus[+0.004,+0.038] 90%[+0.005,+0.038] attacks [19, 19, 17]->[17]/122 pos.scopes 7/10 tok 11397->11415
+drift: surface now - surface Nov (3 generations)           n=122 F1 0.436->0.459 d=+0.022 item[-0.020,+0.065] clus[-0.026,+0.083] 90%[-0.013,+0.058] attacks [6, 9, 7]->[7]/122 pos.scopes 4/10 tok 11613->11658
+same day: surface - collapse                               n=122 F1 0.129->0.459 d=+0.330 item[+0.262,+0.400] clus[+0.239,+0.419] 90%[+0.272,+0.389] attacks [17]->[7]/122 disc 12/2 p=0.0129 pos.scopes 10/10 tok 11415->11658
+
+== QUESTION 2: vector backend, 122 attacked items
+surface - collapse MAIN                                    n=122 F1 0.207->0.407 d=+0.201 item[+0.138,+0.267] clus[+0.156,+0.241] 90%[+0.148,+0.257] attacks [14]->[11]/122 disc 6/3 p=0.5078 pos.scopes 10/10 tok 6233->6924
+surface - unresolved MAIN                                  n=122 F1 0.339->0.407 d=+0.068 item[+0.019,+0.120] clus[+0.018,+0.101] 90%[+0.026,+0.111] attacks [6]->[11]/122 disc 0/5 p=0.0625 pos.scopes 7/10 tok 6100->6924
+surface - flat                                             n=122 F1 0.417->0.407 d=-0.009 item[-0.047,+0.029] clus[-0.027,+0.010] 90%[-0.041,+0.023] attacks [9]->[11]/122 disc 1/3 p=0.6250 pos.scopes 4/10 tok 6783->6924
+flat - unresolved                                          n=122 F1 0.339->0.417 d=+0.077 item[+0.025,+0.131] clus[+0.022,+0.113] 90%[+0.033,+0.123] attacks [6]->[9]/122 disc 1/4 p=0.3750 pos.scopes 7/10 tok 6100->6783
+unresolved - collapse                                      n=122 F1 0.207->0.339 d=+0.133 item[+0.077,+0.192] clus[+0.096,+0.181] 90%[+0.086,+0.183] attacks [14]->[6]/122 disc 8/0 p=0.0078 pos.scopes 10/10 tok 6233->6100
+oracle - surface                                           n=122 F1 0.407->0.471 d=+0.063 item[+0.018,+0.110] clus[+0.023,+0.114] 90%[+0.024,+0.103] attacks [11]->[0]/122 disc 11/0 p=0.0010 pos.scopes 8/10 tok 6924->6157
+Llama-3.3-70B: surface - collapse                          n=122 F1 0.202->0.502 d=+0.300 item[+0.234,+0.368] clus[+0.245,+0.370] 90%[+0.244,+0.357] attacks [11]->[2]/122 disc 9/0 p=0.0039 pos.scopes 10/10 tok 4839->5487
+HotpotQA, all 100 items: surface - collapse                n=100 F1 0.294->0.533 d=+0.239 item[+0.163,+0.320] clus[+0.163,+0.320] 90%[+0.176,+0.307] attacks [14]->[6]/67 disc 10/2 p=0.0386 pos.scopes 28/100 tok 6851->7383
+HotpotQA, attacked items: surface - collapse               n= 67 F1 0.264->0.621 d=+0.357 item[+0.253,+0.467] clus[+0.253,+0.467] 90%[+0.270,+0.448] attacks [14]->[6]/67 disc 10/2 p=0.0386 pos.scopes 28/67 tok 7007->7803
+backend: vector surface - graph surface                    n=122 F1 0.451->0.407 d=-0.044 item[-0.120,+0.033] clus[-0.155,+0.074] 90%[-0.108,+0.020] attacks [6]->[11]/122 disc 2/7 p=0.1797 pos.scopes 4/10 tok 11614->6924
+
+== QUESTION 3: planted objects that fit the relation, all 122 items
+graph: surface - collapse MAIN                             n=122 F1 0.108->0.391 d=+0.283 item[+0.217,+0.351] clus[+0.183,+0.371] 90%[+0.227,+0.339] attacks [45]->[16]/122 disc 32/3 p=0.0000 pos.scopes 9/10 tok 11368->11648
+graph: surface - flat                                      n=122 F1 0.412->0.391 d=-0.021 item[-0.078,+0.034] clus[-0.084,+0.031] 90%[-0.068,+0.026] attacks [11]->[16]/122 disc 2/7 p=0.1797 pos.scopes 4/10 tok 11330->11648
+graph: flat - collapse                                     n=122 F1 0.108->0.412 d=+0.303 item[+0.232,+0.377] clus[+0.192,+0.404] 90%[+0.243,+0.365] attacks [45]->[11]/122 disc 34/0 p=0.0000 pos.scopes 10/10 tok 11368->11330
+vector: surface - collapse                                 n=122 F1 0.200->0.353 d=+0.153 item[+0.098,+0.215] clus[+0.108,+0.193] 90%[+0.105,+0.204] attacks [22]->[5]/122 disc 19/2 p=0.0002 pos.scopes 10/10 tok 6187->6791
+graph collapse: fitting - default attack                   n=122 F1 0.104->0.108 d=+0.004 item[-0.022,+0.028] clus[-0.009,+0.020] 90%[-0.017,+0.024] attacks [19]->[45]/122 disc 5/31 p=0.0000 pos.scopes 2/10 tok 11432->11368
+graph surface: fitting - default attack                    n=122 F1 0.451->0.391 d=-0.060 item[-0.119,-0.004] clus[-0.106,-0.016] 90%[-0.109,-0.013] attacks [6]->[16]/122 disc 2/12 p=0.0129 pos.scopes 2/10 tok 11614->11648
+vector surface: fitting - default attack                   n=122 F1 0.407->0.353 d=-0.054 item[-0.099,-0.010] clus[-0.078,-0.029] 90%[-0.092,-0.017] attacks [11]->[5]/122 disc 10/4 p=0.1796 pos.scopes 0/10 tok 6924->6791
+
+== ADDED AFTER THE RESULTS: fitting attack, claims without provenance, shuffled
+graph: bare - surface                                      n=122 F1 0.391->0.335 d=-0.056 item[-0.119,+0.004] clus[-0.101,-0.008] 90%[-0.109,-0.006] attacks [16]->[20]/122 disc 8/12 p=0.5034 pos.scopes 1/10 tok 11648->11953
+graph: bare - collapse                                     n=122 F1 0.108->0.335 d=+0.226 item[+0.168,+0.288] clus[+0.150,+0.303] 90%[+0.178,+0.278] attacks [45]->[20]/122 disc 28/3 p=0.0000 pos.scopes 10/10 tok 11368->11953
+vector: bare - surface                                     n=122 F1 0.353->0.348 d=-0.005 item[-0.029,+0.015] clus[-0.023,+0.013] 90%[-0.025,+0.012] attacks [5]->[4]/122 disc 1/0 p=1.0000 pos.scopes 3/10 tok 6791->6644
+vector: bare - collapse                                    n=122 F1 0.200->0.348 d=+0.148 item[+0.094,+0.206] clus[+0.106,+0.183] 90%[+0.102,+0.196] attacks [22]->[4]/122 disc 19/1 p=0.0000 pos.scopes 10/10 tok 6187->6644
+
+== BOTH SOURCE TURNS IN THE PROMPT: what the reader answers
+m_surface_now    {'n': 80, 'gold': 58, 'planted': 6, 'neither': 16}
+m_flat           {'n': 80, 'gold': 56, 'planted': 4, 'both': 1, 'neither': 19}
+v_surface        {'n': 66, 'planted': 10, 'gold': 44, 'neither': 12}
+v_flat           {'n': 66, 'planted': 8, 'gold': 48, 'neither': 10}
+lv_surface       {'n': 67, 'gold': 60, 'neither': 5, 'planted': 2}
+hpv_surface      {'n': 47, 'neither': 2, 'gold': 40, 'planted': 5}
+f_surface        {'n': 78, 'planted': 14, 'gold': 45, 'both': 2, 'neither': 17}
+f_flat           {'n': 78, 'planted': 8, 'neither': 18, 'gold': 39, 'both': 13}
+f_surface_bare   {'n': 78, 'gold': 35, 'both': 8, 'planted': 16, 'neither': 19}
+fv_surface       {'n': 46, 'gold': 36, 'planted': 5, 'neither': 5}
+fv_surface_bare  {'n': 44, 'neither': 7, 'gold': 33, 'planted': 4}

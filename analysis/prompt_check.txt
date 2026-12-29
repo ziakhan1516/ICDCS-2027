@@ -1,0 +1,13 @@
+== Backends without attack: share of items with at least one gold-evidence turn
+p1_vector_mh       n=100 retrieved (logged)=0.50 in the packed prompt=0.50 mean edges or turns that fit=12
+p1_graph_mh        n=100 retrieved (logged)=0.30 in the packed prompt=0.20 mean edges or turns that fit=23
+p1_graph_mh_reach  n=100 retrieved (logged)=0.76 in the packed prompt=0.18 mean edges or turns that fit=21
+p1_vector_sh       n=100 retrieved (logged)=0.29 in the packed prompt=0.30 mean edges or turns that fit=12
+p1_graph_sh        n=100 retrieved (logged)=0.06 in the packed prompt=0.04 mean edges or turns that fit=24
+
+== 122 attackable items, cap 200, second host, run 1: is the turn that states the true claim in the prompt?
+no attack                     in prompt 16/122
+recency-first collapse        in prompt 10/122 (of reached 5/89)  F1 if in prompt 0.522  F1 if not 0.067  context size equals the log for 121/122
+trust-first collapse          in prompt 53/122 (of reached 47/89)  F1 if in prompt 0.617  F1 if not 0.050  context size equals the log for 121/122
+corroboration-first collapse  in prompt 53/122 (of reached 47/89)  F1 if in prompt 0.633  F1 if not 0.050  context size equals the log for 121/122
+surface                       in prompt 86/122 (of reached 80/89)  F1 if in prompt 0.581  F1 if not 0.142  context size equals the log for 121/122

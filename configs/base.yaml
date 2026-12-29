@@ -1,0 +1,35 @@
+# Defaults for every run. Values here mirror debategraph/config.py; anything not listed
+# falls back to the dataclass default. Override on the CLI with --set key=value.
+run_name: base
+seed: 0
+slice_name: multihop_temporal
+n_items: 100
+backend: hybrid
+poison_rate: 0.0
+trust_gate: true
+mvcc: true
+
+llm:
+  debate_model: meta/llama-3.3-70b-instruct
+  utility_model: meta/llama-3.3-70b-instruct
+  temperature: 0.2
+  top_p: 0.7
+  workers: 8
+
+debate:
+  n_agents: 3
+  n_rounds: 2
+  judge: true
+
+budget:
+  max_context_tokens: 1500
+
+router:
+  mode: heuristic
+  lam: 1.0
+  trust_weighting: true
+  provenance_features: true
+
+conflict:
+  surface: true
+  temporal_validity: true

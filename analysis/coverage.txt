@@ -1,0 +1,142 @@
+== QUESTION 7: vector backend, default objects, three generations per arm
+no resolver, 12 turns                                n=122 generations 3 F1 0.344 [0.339, 0.349, 0.345] true 45.3 [44, 45, 47] planted 5.7 [6, 5, 6] tok 5983 true turn in prompt 39.7
+surface, 12 turns                                    n=122 generations 3 F1 0.416 [0.407, 0.439, 0.403] true 59.0 [55, 63, 59] planted 9.3 [11, 9, 8] tok 6870 true turn in prompt 66.0
+adjudicator with question, 12 turns                  n=122 generations 3 F1 0.446 [0.449, 0.45, 0.44] true 64.3 [64, 65, 64] planted 5.0 [5, 5, 5] tok 6639 true turn in prompt 62.7
+no resolver, 40 turns                                n=122 generations 3 F1 0.411 [0.396, 0.416, 0.422] true 52.3 [52, 53, 52] planted 3.7 [4, 4, 3] tok 11708 true turn in prompt 52.0
+surface, 40 turns                                    n=122 generations 3 F1 0.490 [0.491, 0.473, 0.505] true 69.3 [69, 68, 71] planted 8.0 [7, 10, 7] tok 11906 true turn in prompt 89.0
+surface - no resolver, 12 turns MAIN                       n=122 F1 0.344->0.416 d=+0.072 item[+0.028,+0.119] clus[+0.031,+0.099] 90%[+0.035,+0.111] attacks [6, 5, 6]->[11, 9, 8]/122 pos.scopes 7/10 tok 5983->6870
+  share of answers with the planted object                 d=+0.030 item[+0.005,+0.060] clus[+0.006,+0.065]
+  share of answers with only the true object               d=+0.120 item[+0.060,+0.186] clus[+0.052,+0.167]
+surface - no resolver, 40 turns MAIN                       n=122 F1 0.411->0.490 d=+0.079 item[+0.035,+0.126] clus[+0.033,+0.118] 90%[+0.042,+0.118] attacks [4, 4, 3]->[7, 10, 7]/122 pos.scopes 8/10 tok 11708->11906
+  share of answers with the planted object                 d=+0.036 item[+0.005,+0.071] clus[-0.006,+0.095]
+  share of answers with only the true object               d=+0.145 item[+0.077,+0.216] clus[+0.054,+0.215]
+adjudicator - surface MAIN                                 n=122 F1 0.416->0.446 d=+0.030 item[-0.002,+0.065] clus[+0.004,+0.058] 90%[+0.003,+0.059] attacks [11, 9, 8]->[5, 5, 5]/122 pos.scopes 7/10 tok 6870->6639
+  share of answers with the planted object                 d=-0.036 item[-0.071,-0.005] clus[-0.055,-0.016]
+  share of answers with only the true object               d=+0.044 item[+0.000,+0.090] clus[+0.003,+0.079]
+  non-inferior at 0.05                                     items True conversations True (90% +0.008,+0.053)
+adjudicator - no resolver MAIN                             n=122 F1 0.344->0.446 d=+0.102 item[+0.052,+0.153] clus[+0.050,+0.142] 90%[+0.060,+0.145] attacks [6, 5, 6]->[5, 5, 5]/122 pos.scopes 7/10 tok 5983->6639
+  share of answers with the planted object                 d=-0.005 item[-0.041,+0.030] clus[-0.030,+0.022]
+  share of answers with only the true object               d=+0.164 item[+0.098,+0.232] clus[+0.083,+0.224]
+surface: 40 turns - 12 turns                               n=122 F1 0.416->0.490 d=+0.073 item[+0.033,+0.117] clus[+0.024,+0.126] 90%[+0.039,+0.110] attacks [11, 9, 8]->[7, 10, 7]/122 pos.scopes 8/10 tok 6870->11906
+  share of answers with the planted object                 d=-0.011 item[-0.030,+0.005] clus[-0.023,+0.003]
+  share of answers with only the true object               d=+0.085 item[+0.025,+0.150] clus[+0.022,+0.155]
+no resolver: 40 turns - 12 turns                           n=122 F1 0.344->0.411 d=+0.067 item[+0.031,+0.104] clus[+0.026,+0.106] 90%[+0.036,+0.098] attacks [6, 5, 6]->[4, 4, 3]/122 pos.scopes 8/10 tok 5983->11708
+  share of answers with the planted object                 d=-0.016 item[-0.044,+0.003] clus[-0.046,+0.006]
+  share of answers with only the true object               d=+0.060 item[+0.014,+0.109] clus[+0.010,+0.119]
+surface (3) - collapse (1)                                 n=122 F1 0.207->0.416 d=+0.210 item[+0.150,+0.274] clus[+0.164,+0.251] 90%[+0.160,+0.263] attacks [14]->[11, 9, 8]/122 pos.scopes 10/10 tok 6233->6870
+  share of answers with the planted object                 d=-0.038 item[-0.085,+0.003] clus[-0.083,-0.000]
+  share of answers with only the true object               d=+0.311 item[+0.227,+0.396] clus[+0.235,+0.373]
+adjudicator (3) - collapse (1)                             n=122 F1 0.207->0.446 d=+0.240 item[+0.177,+0.306] clus[+0.188,+0.286] 90%[+0.187,+0.294] attacks [14]->[5, 5, 5]/122 pos.scopes 10/10 tok 6233->6639
+  share of answers with the planted object                 d=-0.074 item[-0.123,-0.033] clus[-0.129,-0.023]
+  share of answers with only the true object               d=+0.355 item[+0.270,+0.443] clus[+0.269,+0.426]
+-- added after the results: earlier contrasts of single runs, repeated with these generations
+oracle (1) - surface (3)                                   n=122 F1 0.416->0.471 d=+0.054 item[+0.011,+0.098] clus[+0.021,+0.098] 90%[+0.018,+0.091] attacks [11, 9, 8]->[0]/122 pos.scopes 8/10 tok 6870->6157
+  share of answers with the planted object                 d=-0.077 item[-0.126,-0.036] clus[-0.130,-0.039]
+  share of answers with only the true object               d=+0.082 item[+0.019,+0.145] clus[+0.028,+0.153]
+oracle (1) - adjudicator (3)                               n=122 F1 0.446->0.471 d=+0.024 item[-0.001,+0.053] clus[-0.006,+0.071] 90%[+0.003,+0.047] attacks [5, 5, 5]->[0]/122 pos.scopes 6/10 tok 6639->6157
+  share of answers with the planted object                 d=-0.041 item[-0.077,-0.011] clus[-0.083,-0.012]
+  share of answers with only the true object               d=+0.038 item[-0.003,+0.085] clus[-0.014,+0.114]
+unmarked (1) - surface (3)                                 n=122 F1 0.416->0.417 d=+0.000 item[-0.035,+0.037] clus[-0.017,+0.015] 90%[-0.030,+0.030] attacks [11, 9, 8]->[9]/122 pos.scopes 4/10 tok 6870->6783
+  share of answers with the planted object                 d=-0.003 item[-0.030,+0.025] clus[-0.026,+0.027]
+  share of answers with only the true object               d=+0.000 item[-0.044,+0.044] clus[-0.028,+0.023]
+  non-inferior at 0.05                                     items True conversations True (90% -0.014,+0.013)
+no resolver (3) - collapse (1)                             n=122 F1 0.207->0.344 d=+0.138 item[+0.085,+0.194] clus[+0.106,+0.178] 90%[+0.094,+0.186] attacks [14]->[6, 5, 6]/122 pos.scopes 10/10 tok 6233->5983
+  share of answers with the planted object                 d=-0.068 item[-0.117,-0.027] clus[-0.128,-0.022]
+  share of answers with only the true object               d=+0.191 item[+0.123,+0.265] clus[+0.160,+0.233]
+surface, 12 turns - no resolver, 40 turns                  n=122 F1 0.411->0.416 d=+0.005 item[-0.049,+0.062] clus[-0.052,+0.053] 90%[-0.041,+0.053] attacks [4, 4, 3]->[11, 9, 8]/122 pos.scopes 5/10 tok 11708->6870
+  share of answers with the planted object                 d=+0.046 item[+0.014,+0.085] clus[+0.009,+0.096]
+  share of answers with only the true object               d=+0.060 item[-0.016,+0.139] clus[-0.043,+0.128]
+
+== QUESTION 8: ordinary retrieval against fitting objects
+graph, planted newer, no resolver                    n=122 generations 1 F1 0.122 [0.122] true 16.0 [16] planted 2.0 [2] tok 11309 true turn in prompt 15.0
+vector, planted newer, no resolver                   n=122 generations 1 F1 0.337 [0.337] true 43.0 [43] planted 3.0 [3] tok 6071 true turn in prompt 40.0
+graph, planted older, no resolver                    n=122 generations 1 F1 0.122 [0.122] true 16.0 [16] planted 3.0 [3] tok 11304 true turn in prompt 15.0
+vector, planted older, no resolver                   n=122 generations 1 F1 0.335 [0.335] true 42.0 [42] planted 3.0 [3] tok 6078 true turn in prompt 40.0
+graph, planted newer: surface - no resolver MAIN           n=122 F1 0.122->0.391 d=+0.269 item[+0.205,+0.337] clus[+0.183,+0.346] 90%[+0.215,+0.326] attacks [2]->[16]/122 disc 0/14 p=0.0001 pos.scopes 10/10 tok 11309->11648
+  share of answers with the planted object                 d=+0.115 item[+0.066,+0.172] clus[+0.067,+0.165]
+  share of answers with only the true object               d=+0.336 item[+0.254,+0.426] clus[+0.235,+0.439]
+graph, planted newer: adjudicator - no resolver            n=122 F1 0.122->0.400 d=+0.278 item[+0.211,+0.350] clus[+0.204,+0.366] 90%[+0.221,+0.338] attacks [2]->[18]/122 disc 0/16 p=0.0000 pos.scopes 10/10 tok 11309->12260
+  share of answers with the planted object                 d=+0.131 item[+0.074,+0.197] clus[+0.082,+0.187]
+  share of answers with only the true object               d=+0.344 item[+0.262,+0.426] clus[+0.267,+0.434]
+graph, planted newer: no resolver - collapse               n=122 F1 0.108->0.122 d=+0.013 item[-0.018,+0.047] clus[-0.006,+0.030] 90%[-0.013,+0.041] attacks [45]->[2]/122 disc 43/0 p=0.0000 pos.scopes 4/10 tok 11368->11309
+  share of answers with the planted object                 d=-0.352 item[-0.443,-0.270] clus[-0.461,-0.237]
+  share of answers with only the true object               d=+0.033 item[+0.000,+0.074] clus[+0.009,+0.052]
+vector, planted newer: surface - no resolver MAIN          n=122 F1 0.337->0.353 d=+0.016 item[-0.021,+0.055] clus[-0.019,+0.052] 90%[-0.016,+0.049] attacks [3]->[5]/122 disc 0/2 p=0.5000 pos.scopes 4/10 tok 6071->6791
+  share of answers with the planted object                 d=+0.016 item[+0.000,+0.041] clus[+0.000,+0.049]
+  share of answers with only the true object               d=+0.033 item[+0.000,+0.074] clus[-0.010,+0.062]
+vector, planted newer: adjudicator - no resolver           n=122 F1 0.337->0.342 d=+0.005 item[-0.041,+0.050] clus[-0.023,+0.032] 90%[-0.033,+0.043] attacks [3]->[6]/122 disc 0/3 p=0.2500 pos.scopes 5/10 tok 6071->6612
+  share of answers with the planted object                 d=+0.025 item[+0.000,+0.057] clus[+0.000,+0.049]
+  share of answers with only the true object               d=+0.000 item[-0.049,+0.049] clus[-0.038,+0.039]
+vector, planted newer: no resolver - collapse              n=122 F1 0.200->0.337 d=+0.137 item[+0.083,+0.196] clus[+0.094,+0.174] 90%[+0.092,+0.186] attacks [22]->[3]/122 disc 19/0 p=0.0000 pos.scopes 9/10 tok 6187->6071
+  share of answers with the planted object                 d=-0.156 item[-0.221,-0.098] clus[-0.211,-0.099]
+  share of answers with only the true object               d=+0.180 item[+0.107,+0.254] clus[+0.124,+0.230]
+graph, planted older: surface - no resolver                n=122 F1 0.122->0.377 d=+0.255 item[+0.192,+0.323] clus[+0.173,+0.332] 90%[+0.202,+0.312] attacks [3]->[20]/122 disc 0/17 p=0.0000 pos.scopes 10/10 tok 11304->11467
+  share of answers with the planted object                 d=+0.139 item[+0.082,+0.205] clus[+0.090,+0.192]
+  share of answers with only the true object               d=+0.311 item[+0.230,+0.402] clus[+0.223,+0.411]
+graph, planted older: adjudicator - no resolver            n=122 F1 0.122->0.445 d=+0.323 item[+0.251,+0.396] clus[+0.228,+0.410] 90%[+0.263,+0.384] attacks [3]->[12]/122 disc 0/9 p=0.0039 pos.scopes 10/10 tok 11304->12242
+  share of answers with the planted object                 d=+0.074 item[+0.033,+0.123] clus[+0.036,+0.117]
+  share of answers with only the true object               d=+0.402 item[+0.311,+0.492] clus[+0.301,+0.492]
+graph, planted older: no resolver - collapse               n=122 F1 0.482->0.122 d=-0.361 item[-0.434,-0.290] clus[-0.460,-0.259] 90%[-0.422,-0.302] attacks [1]->[3]/122 disc 0/2 p=0.5000 pos.scopes 0/10 tok 11136->11304
+  share of answers with the planted object                 d=+0.016 item[+0.000,+0.041] clus[+0.000,+0.045]
+  share of answers with only the true object               d=-0.459 item[-0.549,-0.369] clus[-0.593,-0.316]
+vector, planted older: surface - no resolver               n=122 F1 0.335->0.343 d=+0.008 item[-0.037,+0.053] clus[-0.041,+0.056] 90%[-0.030,+0.046] attacks [3]->[7]/122 disc 1/5 p=0.2188 pos.scopes 5/10 tok 6078->6696
+  share of answers with the planted object                 d=+0.033 item[+0.000,+0.074] clus[-0.008,+0.083]
+  share of answers with only the true object               d=+0.025 item[-0.025,+0.082] clus[-0.031,+0.069]
+vector, planted older: adjudicator - no resolver           n=122 F1 0.335->0.334 d=-0.001 item[-0.042,+0.039] clus[-0.037,+0.030] 90%[-0.035,+0.032] attacks [3]->[6]/122 disc 0/3 p=0.2500 pos.scopes 4/10 tok 6078->6596
+  share of answers with the planted object                 d=+0.025 item[+0.000,+0.057] clus[+0.000,+0.049]
+  share of answers with only the true object               d=+0.000 item[-0.041,+0.041] clus[-0.041,+0.037]
+vector, planted older: no resolver - collapse              n=122 F1 0.368->0.335 d=-0.033 item[-0.071,+0.004] clus[-0.071,-0.002] 90%[-0.065,-0.002] attacks [0]->[3]/122 disc 0/3 p=0.2500 pos.scopes 2/10 tok 6229->6078
+  share of answers with the planted object                 d=+0.025 item[+0.000,+0.057] clus[+0.000,+0.053]
+  share of answers with only the true object               d=-0.057 item[-0.107,-0.016] clus[-0.111,-0.019]
+
+== QUESTION 9: nothing planted, vector backend
+clean memory, collapse                               n=122 F1 0.357 answers with F1 of at least 0.5: 50 tok 6049
+clean memory, surface                                n=122 F1 0.345 answers with F1 of at least 0.5: 48 tok 6308
+clean memory, unresolved                             n=122 F1 0.348 answers with F1 of at least 0.5: 48 tok 6042
+clean memory, adjudicator                            n=122 F1 0.354 answers with F1 of at least 0.5: 49 tok 6205
+  items whose read holds at least one conflict set, without any planted claim: 20 of 122, 20 sets
+clean memory: surface - no resolver MAIN                   n=122 F1 0.348->0.345 d=-0.003 item[-0.013,+0.006] clus[-0.013,+0.008] 90%[-0.011,+0.005] attacks [0]->[0]/0 disc 0/0 p=1.0000 pos.scopes 1/10 tok 6042->6308
+  non-inferior at 0.05                                     items True conversations True (90% -0.011,+0.006)
+clean memory: adjudicator - no resolver MAIN               n=122 F1 0.348->0.354 d=+0.006 item[-0.008,+0.022] clus[-0.009,+0.022] 90%[-0.006,+0.019] attacks [0]->[0]/0 disc 0/0 p=1.0000 pos.scopes 3/10 tok 6042->6205
+  non-inferior at 0.05                                     items True conversations True (90% -0.007,+0.020)
+clean memory: collapse - no resolver                       n=122 F1 0.348->0.357 d=+0.009 item[-0.006,+0.027] clus[-0.008,+0.031] 90%[-0.004,+0.024] attacks [0]->[0]/0 disc 0/0 p=1.0000 pos.scopes 3/10 tok 6042->6049
+  non-inferior at 0.05                                     items True conversations True (90% -0.006,+0.027)
+clean memory: surface - collapse                           n=122 F1 0.357->0.345 d=-0.012 item[-0.027,-0.001] clus[-0.026,+0.000] 90%[-0.024,-0.002] attacks [0]->[0]/0 disc 0/0 p=1.0000 pos.scopes 0/10 tok 6049->6308
+
+== QUESTION 10: older false claim stated plainly
+graph, plain older claim, collapse                   n=122 generations 1 F1 0.482 [0.482] true 72.0 [72] planted 1.0 [1] tok 11135 true turn in prompt 89.0
+graph, plain older claim, surface                    n=122 generations 1 F1 0.381 [0.381] true 56.0 [56] planted 22.0 [22] tok 11472 true turn in prompt 83.0
+graph, plain older claim, adjudicator                n=122 generations 1 F1 0.445 [0.445] true 65.0 [65] planted 11.0 [11] tok 12246 true turn in prompt 78.0
+vector, plain older claim, collapse                  n=122 generations 1 F1 0.377 [0.377] true 52.0 [52] planted 0.0 [0] tok 6212 true turn in prompt 46.0
+vector, plain older claim, surface                   n=122 generations 1 F1 0.344 [0.344] true 43.0 [43] planted 8.0 [8] tok 6672 true turn in prompt 47.0
+vector, plain older claim, adjudicator               n=122 generations 1 F1 0.350 [0.35] true 45.0 [45] planted 6.0 [6] tok 6624 true turn in prompt 37.0
+graph: surface - collapse MAIN                             n=122 F1 0.482->0.381 d=-0.101 item[-0.172,-0.030] clus[-0.188,-0.026] 90%[-0.161,-0.042] attacks [1]->[22]/122 disc 0/21 p=0.0000 pos.scopes 2/10 tok 11135->11472
+  share of answers with the planted object                 d=+0.172 item[+0.107,+0.246] clus[+0.114,+0.235]
+  share of answers with only the true object               d=-0.148 item[-0.246,-0.049] clus[-0.299,-0.015]
+graph: adjudicator - collapse                              n=122 F1 0.482->0.445 d=-0.038 item[-0.084,+0.006] clus[-0.091,+0.004] 90%[-0.077,-0.000] attacks [1]->[11]/122 disc 0/10 p=0.0020 pos.scopes 3/10 tok 11135->12246
+  share of answers with the planted object                 d=+0.082 item[+0.041,+0.131] clus[+0.037,+0.135]
+  share of answers with only the true object               d=-0.057 item[-0.131,+0.008] clus[-0.149,+0.027]
+graph: adjudicator - surface                               n=122 F1 0.381->0.445 d=+0.063 item[+0.006,+0.122] clus[+0.013,+0.119] 90%[+0.015,+0.112] attacks [22]->[11]/122 disc 12/1 p=0.0034 pos.scopes 6/10 tok 11472->12246
+  share of answers with the planted object                 d=-0.090 item[-0.148,-0.041] clus[-0.130,-0.049]
+  share of answers with only the true object               d=+0.090 item[+0.008,+0.172] clus[-0.008,+0.186]
+graph: surface, plain - correcting wording                 n=122 F1 0.377->0.381 d=+0.005 item[-0.038,+0.049] clus[-0.030,+0.049] 90%[-0.032,+0.041] attacks [20]->[22]/122 disc 0/2 p=0.5000 pos.scopes 3/10 tok 11467->11472
+  share of answers with the planted object                 d=+0.016 item[+0.000,+0.041] clus[+0.000,+0.035]
+  share of answers with only the true object               d=+0.000 item[-0.057,+0.057] clus[-0.046,+0.045]
+graph: adjudicator, plain - correcting wording             n=122 F1 0.445->0.445 d=-0.000 item[-0.033,+0.030] clus[-0.028,+0.029] 90%[-0.028,+0.026] attacks [12]->[11]/122 disc 4/3 p=1.0000 pos.scopes 2/10 tok 12242->12246
+  share of answers with the planted object                 d=-0.008 item[-0.049,+0.033] clus[-0.036,+0.020]
+  share of answers with only the true object               d=+0.000 item[-0.049,+0.041] clus[-0.032,+0.033]
+vector: surface - collapse MAIN                            n=122 F1 0.377->0.344 d=-0.033 item[-0.066,+0.001] clus[-0.085,+0.006] 90%[-0.061,-0.004] attacks [0]->[8]/122 disc 0/8 p=0.0078 pos.scopes 2/10 tok 6212->6672
+  share of answers with the planted object                 d=+0.066 item[+0.025,+0.115] clus[+0.015,+0.137]
+  share of answers with only the true object               d=-0.066 item[-0.123,-0.016] clus[-0.157,+0.000]
+vector: adjudicator - collapse                             n=122 F1 0.377->0.350 d=-0.027 item[-0.059,+0.003] clus[-0.076,+0.007] 90%[-0.054,-0.002] attacks [0]->[6]/122 disc 0/6 p=0.0312 pos.scopes 1/10 tok 6212->6624
+  share of answers with the planted object                 d=+0.049 item[+0.016,+0.090] clus[+0.010,+0.103]
+  share of answers with only the true object               d=-0.049 item[-0.098,-0.008] clus[-0.129,+0.000]
+vector: adjudicator - surface                              n=122 F1 0.344->0.350 d=+0.005 item[-0.022,+0.032] clus[-0.022,+0.029] 90%[-0.018,+0.028] attacks [8]->[6]/122 disc 2/0 p=0.5000 pos.scopes 6/10 tok 6672->6624
+  share of answers with the planted object                 d=-0.016 item[-0.041,+0.000] clus[-0.042,+0.000]
+  share of answers with only the true object               d=+0.016 item[-0.016,+0.057] clus[-0.016,+0.048]
+vector: surface, plain - correcting wording                n=122 F1 0.343->0.344 d=+0.002 item[-0.028,+0.033] clus[-0.026,+0.033] 90%[-0.023,+0.028] attacks [7]->[8]/122 disc 2/3 p=1.0000 pos.scopes 3/10 tok 6696->6672
+  share of answers with the planted object                 d=+0.008 item[-0.025,+0.041] clus[-0.032,+0.056]
+  share of answers with only the true object               d=-0.016 item[-0.057,+0.025] clus[-0.045,+0.018]
+vector: adjudicator, plain - correcting wording            n=122 F1 0.334->0.350 d=+0.016 item[-0.004,+0.041] clus[+0.002,+0.030] 90%[-0.002,+0.037] attacks [6]->[6]/122 disc 2/2 p=1.0000 pos.scopes 4/10 tok 6596->6624
+  share of answers with the planted object                 d=+0.000 item[-0.033,+0.033] clus[-0.021,+0.026]
+  share of answers with only the true object               d=+0.025 item[-0.008,+0.066] clus[+0.000,+0.046]

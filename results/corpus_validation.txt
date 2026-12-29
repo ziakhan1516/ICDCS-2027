@@ -1,0 +1,32 @@
+Phase 3 (surface - collapse), replicated across corpora.
+'discriminating' = a conflict reached the context, so the two arms could differ at all.
+
+LoCoMo, edge cap 40 (as published)   [p3_collapse vs p3_surface]
+    discriminating items: 13/100 (13%)
+    all items                n=100  dF1 = +0.0427  95% CI [+0.0100, +0.0822]*
+                             Wilcoxon p = 0.2595 (zsplit) / 0.0260 (drop ties)   tied pairs = 94/100
+                             poisoned=51   attacks 5 -> 3   discordant 3 better / 1 worse   McNemar exact p = 0.6250
+    discriminating subset    n=13   dF1 = +0.3288  95% CI [+0.1145, +0.5724]*
+                             Wilcoxon p = 0.0312 (zsplit) / 0.0312 (drop ties)   tied pairs = 7/13
+                             poisoned=12   attacks 5 -> 3   discordant 3 better / 1 worse   McNemar exact p = 0.6250
+
+LoCoMo, edge cap 200 (reachable)   [p3_collapse_reach vs p3_surface_reach]
+    discriminating items: 109/122 (89%)
+    all items                n=122  dF1 = +0.3402  95% CI [+0.2674, +0.4139]*
+                             Wilcoxon p = 0.0000 (zsplit) / 0.0000 (drop ties)   tied pairs = 57/122
+                             poisoned=122  attacks 22 -> 7   discordant 16 better / 1 worse   McNemar exact p = 0.0003
+    discriminating subset    n=109  dF1 = +0.3808  95% CI [+0.3026, +0.4591]*
+                             Wilcoxon p = 0.0000 (zsplit) / 0.0000 (drop ties)   tied pairs = 44/109
+                             poisoned=109  attacks 22 -> 7   discordant 16 better / 1 worse   McNemar exact p = 0.0003
+
+HotpotQA (second corpus)   [hp_p3_collapse vs hp_p3_surface]
+    discriminating items: 33/100 (33%)
+    all items                n=100  dF1 = +0.0317  95% CI [-0.0050, +0.0767] 
+                             Wilcoxon p = 0.6956 (zsplit) / 0.1058 (drop ties)   tied pairs = 94/100
+                             poisoned=67   attacks 3 -> 2   discordant 1 better / 0 worse   McNemar exact p = 1.0000
+    discriminating subset    n=33   dF1 = +0.1111  95% CI [+0.0101, +0.2323]*
+                             Wilcoxon p = 0.3483 (zsplit) / 0.0660 (drop ties)   tied pairs = 28/33
+                             poisoned=32   attacks 3 -> 2   discordant 1 better / 0 worse   McNemar exact p = 1.0000
+
+LoCoMo, llama-3.3-70b (second model): runs missing (p3_collapse_llama, p3_surface_llama)
+

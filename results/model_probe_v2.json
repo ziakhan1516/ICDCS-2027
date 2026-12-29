@@ -1,0 +1,70 @@
+{
+  "moonshotai/kimi-k3": {
+    "model": "moonshotai/kimi-k3",
+    "params_pinned": {
+      "top_p": 0.95
+    },
+    "extra_body": {
+      "reasoning_effort": "low"
+    },
+    "reachable": true,
+    "short_s": 110.7,
+    "sample": "Blue.",
+    "load_s": 65.3,
+    "load_in": 2612,
+    "load_out": 135,
+    "est_min_per_item": 7.6,
+    "rps_error": "chat failed after 5 attempts: Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}"
+  },
+  "deepseek-ai/deepseek-v4-flash-0731": {
+    "model": "deepseek-ai/deepseek-v4-flash-0731",
+    "params_pinned": {},
+    "extra_body": {
+      "chat_template_kwargs": {
+        "thinking": false
+      }
+    },
+    "reachable": true,
+    "short_s": 91.2,
+    "sample": "Red.",
+    "load_s": 88.4,
+    "load_in": 2518,
+    "load_out": 93,
+    "est_min_per_item": 10.3,
+    "rps": 0.0048
+  },
+  "deepseek-ai/deepseek-v4-pro-0813": {
+    "model": "deepseek-ai/deepseek-v4-pro-0813",
+    "params_pinned": {},
+    "extra_body": {
+      "chat_template_kwargs": {
+        "thinking": false
+      }
+    },
+    "reachable": true,
+    "short_s": 55.0,
+    "sample": "Blue.",
+    "load_s": 43.1,
+    "load_in": 2518,
+    "load_out": 39,
+    "est_min_per_item": 5.0,
+    "rps": 0.0405
+  },
+  "nvidia/nemotron-3-ultra-550b-a55b": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "params_pinned": {},
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "reachable": true,
+    "short_s": 26.1,
+    "sample": "Blue.",
+    "load_s": 25.7,
+    "load_in": 2888,
+    "load_out": 67,
+    "est_min_per_item": 3.0,
+    "rps": 0.0179
+  }
+}

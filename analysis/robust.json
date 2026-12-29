@@ -1,0 +1,305 @@
+{
+ "holm:graph: surface - collapse, first host": {
+  "d": 0.3402016902664012,
+  "p": 4.9999750001249995e-06,
+  "holm": 8.499957500212499e-05
+ },
+ "holm:graph: surface - unmarked (3 generations)": {
+  "d": -0.00012738386653526253,
+  "p": 0.9959250203748982,
+  "holm": 1.0
+ },
+ "holm:vector: surface - collapse": {
+  "d": 0.20071922481045787,
+  "p": 4.9999750001249995e-06,
+  "holm": 8.499957500212499e-05
+ },
+ "holm:vector: surface - no resolver (3 generations)": {
+  "d": 0.07200955464200891,
+  "p": 0.0018299908500457498,
+  "holm": 0.020129899350503248
+ },
+ "holm:graph, fitting: surface - collapse": {
+  "d": 0.28261174162813507,
+  "p": 4.9999750001249995e-06,
+  "holm": 8.499957500212499e-05
+ },
+ "holm:graph, newer true: surface - collapse": {
+  "d": -0.1058473977369577,
+  "p": 0.004984975075124624,
+  "holm": 0.049849750751246244
+ },
+ "holm:vector, newer true: surface - collapse": {
+  "d": -0.024762338986061262,
+  "p": 0.2307838460807696,
+  "holm": 1.0
+ },
+ "holm:graph: surface - adjudicator with question": {
+  "d": -0.026011829418671015,
+  "p": 0.33352833235833823,
+  "holm": 1.0
+ },
+ "holm:vector: surface - adjudicator with question (3 generations)": {
+  "d": -0.029795368761065526,
+  "p": 0.09313953430232849,
+  "holm": 0.6519767401162995
+ },
+ "holm:vector: adjudicator with question - no resolver (3 generations)": {
+  "d": 0.10180492340307443,
+  "p": 8.499957500212499e-05,
+  "holm": 0.0011049944750276249
+ },
+ "holm:graph: surface - ranked": {
+  "d": -0.02571760332416402,
+  "p": 0.4970075149624252,
+  "holm": 1.0
+ },
+ "holm:vector, 40 turns: surface - no resolver (3 generations)": {
+  "d": 0.07850061870134954,
+  "p": 0.0007749961250193749,
+  "holm": 0.009299953500232497
+ },
+ "holm:graph, no advice: surface - unmarked": {
+  "d": -0.032570954171725626,
+  "p": 0.23253383733081334,
+  "holm": 1.0
+ },
+ "holm:graph, fitting: surface - no resolver": {
+  "d": 0.26935978411388245,
+  "p": 4.9999750001249995e-06,
+  "holm": 8.499957500212499e-05
+ },
+ "holm:vector, fitting: surface - no resolver": {
+  "d": 0.01572863232699298,
+  "p": 0.43275283623581884,
+  "holm": 1.0
+ },
+ "holm:graph, newer true, plain wording: surface - collapse": {
+  "d": -0.10114049262021652,
+  "p": 0.005719971400142999,
+  "holm": 0.051479742601286994
+ },
+ "holm:vector, newer true, plain wording: surface - collapse": {
+  "d": -0.032612836624916,
+  "p": 0.06211968940155299,
+  "holm": 0.49695751521242393
+ },
+ "ni:graph, default: adjudicator + question": {
+  "d": 0.026011829418671015,
+  "item": [
+   -0.01603293403799671,
+   0.07003165761559148
+  ],
+  "clus": [
+   -0.027527845710420634,
+   0.08717807503936419
+  ]
+ },
+ "ni:vector, default: adjudicator + question": {
+  "d": 0.029795368761065526,
+  "item": [
+   0.002663358602068379,
+   0.058527720198334986
+  ],
+  "clus": [
+   0.007782650005239816,
+   0.05278257385852015
+  ]
+ },
+ "ni:graph, newer false: adjudicator + question": {
+  "d": 0.008719813348550086,
+  "item": [
+   -0.042453361355241775,
+   0.059861161152144717
+  ],
+  "clus": [
+   -0.03981801965954008,
+   0.07203411475256134
+  ]
+ },
+ "ni:vector, newer false: adjudicator + question": {
+  "d": -0.011202431607953612,
+  "item": [
+   -0.03995732333847088,
+   0.01680068094433927
+  ],
+  "clus": [
+   -0.02983298266996737,
+   0.011002147473525372
+  ]
+ },
+ "ni:graph, newer true: adjudicator + question": {
+  "d": 0.06812329693236155,
+  "item": [
+   0.01781390084789313,
+   0.11974631149414178
+  ],
+  "clus": [
+   0.021504288754701,
+   0.12465304763035594
+  ]
+ },
+ "ni:vector, newer true: adjudicator + question": {
+  "d": -0.009117442434703764,
+  "item": [
+   -0.031101137424666837,
+   0.011512084695546605
+  ],
+  "clus": [
+   -0.029740568251319308,
+   0.010529416757790459
+  ]
+ },
+ "ni:graph, newer true, plain wording: adjudicator + question": {
+  "d": 0.0632537584562657,
+  "item": [
+   0.01548860065253508,
+   0.11198070251831095
+  ],
+  "clus": [
+   0.020543500703951754,
+   0.11015315060769605
+  ]
+ },
+ "ni:vector, newer true, plain wording: adjudicator + question": {
+  "d": 0.005212368240841063,
+  "item": [
+   -0.017773639376314102,
+   0.02792550529392634
+  ],
+  "clus": [
+   -0.01708099383387238,
+   0.02488621299033198
+  ]
+ },
+ "ni:graph, default: adjudicator without question": {
+  "d": -0.04367017346005317,
+  "item": [
+   -0.09046381633417873,
+   0.0045031554075861445
+  ],
+  "clus": [
+   -0.08270382624431337,
+   -0.0036488306389653113
+  ]
+ },
+ "ni:graph, default: ranked by question": {
+  "d": 0.02571760332416402,
+  "item": [
+   -0.03568914372017214,
+   0.08805386811628688
+  ],
+  "clus": [
+   -0.016294614331923075,
+   0.0719432028405327
+  ]
+ },
+ "ni:graph, default: ranked, keys not completed": {
+  "d": 0.004167281862937352,
+  "item": [
+   -0.05818312327676384,
+   0.06696337198303896
+  ],
+  "clus": [
+   -0.05974081997696995,
+   0.07045300551706744
+  ]
+ },
+ "ni:graph, no advice: unmarked": {
+  "d": 0.032570954171725626,
+  "item": [
+   -0.010249489073018486,
+   0.07735144636783976
+  ],
+  "clus": [
+   -0.011024219804192542,
+   0.0736721080209892
+  ]
+ },
+ "ni:vector, default: unmarked": {
+  "d": 0.009357783791140885,
+  "item": [
+   -0.022633399809451123,
+   0.040573498193419766
+  ],
+  "clus": [
+   -0.00697198792777902,
+   0.024010424219848992
+  ]
+ },
+ "out:v_unresolved>v_surface": {
+  "true": [
+   43,
+   55
+  ],
+  "planted": [
+   6,
+   11
+  ],
+  "disc": [
+   15,
+   3
+  ],
+  "p": 0.007537841796875
+ },
+ "out:qv_deep_unresolved>qv_deep_surface": {
+  "true": [
+   51,
+   69
+  ],
+  "planted": [
+   4,
+   7
+  ],
+  "disc": [
+   21,
+   3
+  ],
+  "p": 0.0002771615982055664
+ },
+ "out:v_unresolved>qv_adjudicator": {
+  "true": [
+   43,
+   64
+  ],
+  "planted": [
+   6,
+   5
+  ],
+  "disc": [
+   23,
+   2
+  ],
+  "p": 1.9431114196777344e-05
+ },
+ "out:m_unresolved>m_surface_now": {
+  "true": [
+   14,
+   71
+  ],
+  "planted": [
+   7,
+   7
+  ],
+  "disc": [
+   58,
+   1
+  ],
+  "p": 2.0816681711721685e-16
+ },
+ "out:v_collapse>v_surface": {
+  "true": [
+   21,
+   55
+  ],
+  "planted": [
+   14,
+   11
+  ],
+  "disc": [
+   36,
+   2
+  ],
+  "p": 5.398760549724102e-09
+ }
+}

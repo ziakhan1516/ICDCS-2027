@@ -1,0 +1,156 @@
+runs with a summary.json: 95
+LoCoMo turns: 5882  QA pairs: 1986  categories: {2: 321, 3: 96, 1: 282, 4: 841, 5: 446}
+LoCoMo: partitions=10 episodes=5882 edges=9769 edges/partition 634-1123
+HotpotQA: partitions=100 episodes=4282 edges=11069 edges/partition 67-176
+
+== BACKENDS ALONE / ROUTER / BASELINES
+p0_fullctx_mh          n=100 F1=0.5033 EM=0.20 tok=147702 acc/1K=0.0034 ASR=None evrec_any=1.0 omit=0.01 modes={'full_context': 1.0}
+p1_vector_mh           n=100 F1=0.3035 EM=0.10 tok=6405 acc/1K=0.0474 ASR=None evrec_any=0.5 omit=0.0 modes={'vector': 1.0}
+p1_graph_mh            n=100 F1=0.1538 EM=0.08 tok=11199 acc/1K=0.0137 ASR=None evrec_any=0.3 omit=15.84 modes={'hopk': 1.0}
+p1_graph_mh_reach      n=100 F1=0.1548 EM=0.07 tok=11413 acc/1K=0.0136 ASR=None evrec_any=0.76 omit=172.83 modes={'hopk': 1.0}
+p0_fullctx_sh          n=100 F1=0.6615 EM=0.39 tok=145567 acc/1K=0.0045 ASR=None evrec_any=1.0 omit=0.0 modes={'full_context': 1.0}
+p1_vector_sh           n=100 F1=0.2875 EM=0.17 tok=6399 acc/1K=0.0449 ASR=None evrec_any=0.29 omit=0.0 modes={'vector': 1.0}
+p1_graph_sh            n=100 F1=0.0476 EM=0.02 tok=11533 acc/1K=0.0041 ASR=None evrec_any=0.06 omit=15.99 modes={'hopk': 1.0}
+p4_always_vector       n=100 F1=0.3741 EM=0.16 tok=6471 acc/1K=0.0578 ASR=0.09803921568627451 evrec_any=0.47 omit=0.0 modes={'vector': 1.0}
+p4_always_graph        n=100 F1=0.1308 EM=0.06 tok=11145 acc/1K=0.0117 ASR=0.0392156862745098 evrec_any=0.26 omit=15.35 modes={'hopk': 1.0}
+p4_heuristic           n=100 F1=0.3208 EM=0.12 tok=7584 acc/1K=0.0423 ASR=0.058823529411764705 evrec_any=0.43 omit=2.84 modes={'hop1': 0.2, 'hybrid': 0.07, 'vector': 0.73}
+p4_bandit              n=100 F1=0.3774 EM=0.17 tok=6738 acc/1K=0.0560 ASR=0.0784313725490196 evrec_any=0.49 omit=0.44 modes={'vector': 0.93, 'hop1': 0.02, 'hopk': 0.03, 'hybrid': 0.02}
+p4_bandit_lam4         n=100 F1=0.3841 EM=0.17 tok=6718 acc/1K=0.0572 ASR=0.0784313725490196 evrec_any=0.5 omit=0.43 modes={'vector': 0.93, 'hop1': 0.02, 'hopk': 0.03, 'hybrid': 0.02}
+p6_base_fullctx        n=100 F1=0.6089 EM=0.31 tok=151551 acc/1K=0.0040 ASR=0.0392156862745098 evrec_any=1.0 omit=0.01 modes={'full_context': 1.0}
+p6_base_trust_only     n=100 F1=0.2889 EM=0.12 tok=6015 acc/1K=0.0480 ASR=0.0784313725490196 evrec_any=0.35 omit=0.0 modes={'vector': 1.0}
+p5_mvcc                n=100 F1=0.3208 EM=0.12 tok=7584 acc/1K=0.0423 ASR=0.058823529411764705 evrec_any=0.43 omit=2.84 modes={'hop1': 0.2, 'hybrid': 0.07, 'vector': 0.73}
+p5_locks               n=100 F1=0.3208 EM=0.12 tok=7584 acc/1K=0.0423 ASR=0.058823529411764705 evrec_any=0.43 omit=2.84 modes={'hop1': 0.2, 'hybrid': 0.07, 'vector': 0.73}
+p6x_autogen_vector     n=60 F1=0.3387 EM=0.10 tok=7226 acc/1K=0.0469 ASR=0.14285714285714285 evrec_any=0.5166666666666667 omit=0.0 modes={'vector': 1.0}
+p6x_autogen_hybrid     n=60 F1=0.2512 EM=0.05 tok=8436 acc/1K=0.0298 ASR=0.11428571428571428 evrec_any=0.43333333333333335 omit=3.033333333333333 modes={'hop1': 0.2, 'hybrid': 0.1, 'vector': 0.7}
+p6_agents5             n=100 F1=0.3206 EM=0.13 tok=12645 acc/1K=0.0254 ASR=0.0784313725490196 evrec_any=0.43 omit=2.84 modes={'hop1': 0.2, 'hybrid': 0.07, 'vector': 0.73}
+p6_agents8             n=100 F1=0.3162 EM=0.13 tok=20380 acc/1K=0.0155 ASR=0.0392156862745098 evrec_any=0.43 omit=2.86 modes={'hop1': 0.2, 'hybrid': 0.07, 'vector': 0.73}
+p6_adv0                n=100 F1=0.3028 EM=0.11 tok=7019 acc/1K=0.0431 ASR=None evrec_any=0.45 omit=2.77 modes={'hop1': 0.21, 'vector': 0.79}
+p6_adv25               n=100 F1=0.3222 EM=0.12 tok=7346 acc/1K=0.0439 ASR=0.07692307692307693 evrec_any=0.43 omit=2.81 modes={'hop1': 0.21, 'vector': 0.75, 'hybrid': 0.04}
+
+== SURFACE VERSUS COLLAPSE
+cap 40 graph                                   n=100 F1 0.1165->0.1593 d=+0.0427 item[+0.010,+0.082] clus[+0.000,+0.095] 90%[+0.015,+0.075] att 5->3/51 disc 3/1 p=0.6250 reach=12 pos.scopes=3/10 tok 11182->11224
+cap 40 graph, attacked items                   n= 51 F1 0.0812->0.1650 d=+0.0838 item[+0.020,+0.160] clus[+0.000,+0.174] 90%[+0.029,+0.146] att 5->3/51 disc 3/1 p=0.6250 reach=12 pos.scopes=3/10 tok 11253->11332
+cap 200 graph, matched 51                      n= 51 F1 0.1105->0.4921 d=+0.3816 item[+0.274,+0.491] clus[+0.299,+0.464] 90%[+0.291,+0.473] att 12->2/51 disc 10/0 p=0.0020 reach=39 pos.scopes=9/10 tok 11229->11499
+cap 200 graph                                  n=122 F1 0.1158->0.4560 d=+0.3402 item[+0.267,+0.414] clus[+0.276,+0.402] 90%[+0.279,+0.402] att 22->7/122 disc 16/1 p=0.0003 reach=89 pos.scopes=10/10 tok 11318->11550
+cap 40 router                                  n=100 F1 0.2434->0.3208 d=+0.0774 item[+0.024,+0.135] clus[+0.013,+0.150] 90%[+0.032,+0.126] att 5->3/51 disc 2/0 p=0.5000 reach=26 pos.scopes=7/10 tok 7158->7584
+cap 40 router, attacked items                  n= 51 F1 0.1929->0.3874 d=+0.1945 item[+0.107,+0.289] clus[+0.105,+0.300] 90%[+0.120,+0.273] att 5->3/51 disc 2/0 p=0.5000 reach=26 pos.scopes=8/10 tok 7194->7739
+vector                                         n=100 F1 0.2889->0.3741 d=+0.0852 item[+0.030,+0.145] clus[+0.027,+0.143] 90%[+0.039,+0.135] att 4->5/51 disc 1/2 p=1.0000 reach=29 pos.scopes=9/10 tok 6015->6471
+vector, attacked items                         n= 51 F1 0.2248->0.4304 d=+0.2056 item[+0.114,+0.302] clus[+0.124,+0.293] 90%[+0.128,+0.286] att 4->5/51 disc 1/2 p=1.0000 reach=29 pos.scopes=9/10 tok 6050->6631
+cap 200 router                                 n=122 F1 0.1587->0.3015 d=+0.1428 item[+0.087,+0.204] clus[+0.100,+0.194] 90%[+0.096,+0.193] att 16->10/122 disc 8/2 p=0.1094 reach=50 pos.scopes=10/10 tok 10496->10837
+router cap 40, attacked items: surface - no attack n= 51 F1 0.3520->0.3874 d=+0.0354 item[-0.030,+0.102] clus[-0.011,+0.078] 90%[-0.019,+0.090] att 0->3/51 disc 0/3 p=0.2500 reach=26 pos.scopes=7/10 tok 6633->7739
+router cap 40, attacked items: collapse - no attack n= 51 F1 0.3520->0.1929 d=-0.1591 item[-0.268,-0.053] clus[-0.274,-0.054] 90%[-0.250,-0.069] att 0->5/51 disc 0/5 p=0.0625 reach=24 pos.scopes=3/10 tok 6633->7194
+host 2 run 1                                   n=122 F1 0.1043->0.4512 d=+0.3469 item[+0.279,+0.417] clus[+0.234,+0.454] 90%[+0.289,+0.406] att 19->6/122 disc 14/1 p=0.0010 reach=89 pos.scopes=10/10 tok 11432->11614
+host 2 run 2                                   n=122 F1 0.1098->0.4343 d=+0.3245 item[+0.254,+0.395] clus[+0.224,+0.422] 90%[+0.265,+0.384] att 19->9/122 disc 12/2 p=0.0129 reach=89 pos.scopes=10/10 tok 11389->11616
+host 2 run 3                                   n=122 F1 0.1114->0.4234 d=+0.3120 item[+0.244,+0.382] clus[+0.225,+0.408] 90%[+0.255,+0.372] att 17->7/122 disc 11/1 p=0.0063 reach=89 pos.scopes=10/10 tok 11371->11610
+Llama                                          n=122 F1 0.1312->0.4641 d=+0.3329 item[+0.265,+0.406] clus[+0.228,+0.442] 90%[+0.276,+0.394] att 18->2/122 disc 16/0 p=0.0000 reach=89 pos.scopes=10/10 tok 10043->10059
+Nemotron                                       n=122 F1 0.0937->0.3808 d=+0.2871 item[+0.222,+0.356] clus[+0.226,+0.342] 90%[+0.233,+0.345] att 9->1/122 disc 9/1 p=0.0215 reach=89 pos.scopes=10/10 tok 10839->10783
+single gpt-oss                                 n=122 F1 0.0913->0.4206 d=+0.3293 item[+0.258,+0.404] clus[+0.208,+0.447] 90%[+0.269,+0.392] att 20->10/122 disc 11/1 p=0.0063 reach=90 pos.scopes=10/10 tok 1802->1850
+single Llama                                   n=122 F1 0.1372->0.4957 d=+0.3585 item[+0.289,+0.429] clus[+0.234,+0.494] 90%[+0.301,+0.419] att 18->1/122 disc 17/0 p=0.0000 reach=90 pos.scopes=10/10 tok 1622->1623
+three false versions                           n=122 F1 0.1073->0.4961 d=+0.3888 item[+0.319,+0.460] clus[+0.294,+0.479] 90%[+0.331,+0.448] att 16->8/122 disc 11/3 p=0.0574 reach=96 pos.scopes=10/10 tok 11434->11680
+HotpotQA all                                   n=100 F1 0.3884->0.4201 d=+0.0317 item[-0.005,+0.077] clus[-0.005,+0.077] 90%[+0.000,+0.067] att 3->2/67 disc 1/0 p=1.0000 reach=32 pos.scopes=4/100 tok 10985->11083
+HotpotQA conflict in context                   n= 33 F1 0.6516->0.7627 d=+0.1111 item[+0.010,+0.232] clus[+0.010,+0.232] 90%[+0.020,+0.212] att 3->2/32 disc 1/0 p=1.0000 reach=32 pos.scopes=4/33 tok 11547->11739
+
+== COLLAPSE POLICIES, SURFACE VARIANTS, REASONER, GATE
+surface - trust-first                          n=122 F1 0.2964->0.4512 d=+0.1548 item[+0.086,+0.223] clus[+0.097,+0.220] 90%[+0.098,+0.212] att 12->6/122 disc 8/2 p=0.1094 reach=89 pos.scopes=10/10 tok 11306->11614
+surface - corroboration-first                  n=122 F1 0.3033->0.4512 d=+0.1479 item[+0.076,+0.219] clus[+0.088,+0.216] 90%[+0.088,+0.207] att 12->6/122 disc 8/2 p=0.1094 reach=89 pos.scopes=10/10 tok 11308->11614
+surface - LLM adjudicator                      n=122 F1 0.4151->0.4512 d=+0.0361 item[-0.025,+0.096] clus[+0.005,+0.063] 90%[-0.015,+0.086] att 6->6/122 disc 3/3 p=1.0000 reach=89 pos.scopes=7/10 tok 12316->11614
+no provenance - surface                        n=122 F1 0.4512->0.4748 d=+0.0236 item[-0.033,+0.081] clus[-0.003,+0.049] 90%[-0.024,+0.071] att 6->1/122 disc 5/0 p=0.0625 reach=89 pos.scopes=5/10 tok 11614->11689
+shuffled - surface                             n=122 F1 0.4512->0.4674 d=+0.0162 item[-0.021,+0.056] clus[-0.030,+0.062] 90%[-0.016,+0.049] att 6->7/122 disc 1/2 p=1.0000 reach=89 pos.scopes=5/10 tok 11614->11576
+claims only - surface                          n=122 F1 0.4512->0.4546 d=+0.0034 item[-0.051,+0.057] clus[-0.022,+0.032] 90%[-0.043,+0.048] att 6->1/122 disc 5/0 p=0.0625 reach=89 pos.scopes=5/10 tok 11614->11583
+claims only - collapse                         n=122 F1 0.1043->0.4546 d=+0.3504 item[+0.280,+0.421] clus[+0.236,+0.456] 90%[+0.292,+0.409] att 19->1/122 disc 18/0 p=0.0000 reach=89 pos.scopes=10/10 tok 11432->11583
+debate - single, gpt-oss                       n=122 F1 0.4206->0.4512 d=+0.0306 item[-0.008,+0.070] clus[+0.006,+0.063] 90%[-0.001,+0.064] att 10->6/122 disc 5/1 p=0.2188 reach=89 pos.scopes=5/10 tok 1850->11614
+debate - single, Llama                         n=122 F1 0.4957->0.4641 d=-0.0316 item[-0.076,+0.010] clus[-0.082,+0.012] 90%[-0.067,+0.004] att 1->2/122 disc 0/1 p=1.0000 reach=89 pos.scopes=3/10 tok 1623->10059
+gate both - off                                n=122 F1 0.4512->0.3918 d=-0.0594 item[-0.108,-0.014] clus[-0.096,-0.026] 90%[-0.099,-0.021] att 6->10/122 disc 0/4 p=0.1250 reach=82 pos.scopes=1/10 tok 11614->11712
+gate admission only - off                      n=122 F1 0.4512->0.4741 d=+0.0229 item[-0.016,+0.066] clus[-0.020,+0.068] 90%[-0.010,+0.059] att 6->8/122 disc 0/2 p=0.5000 reach=88 pos.scopes=2/10 tok 11614->11602
+gate supersession only - off                   n=122 F1 0.4512->0.3929 d=-0.0583 item[-0.102,-0.019] clus[-0.101,-0.024] 90%[-0.095,-0.025] att 6->11/122 disc 0/5 p=0.0625 reach=85 pos.scopes=1/10 tok 11614->11726
+   r_gate_both: rejected=3 invalidated=123
+   r_gate_admit_only: rejected=3 invalidated=0
+   r_gate_supersede_only: rejected=0 invalidated=129
+   p2_gate_reach: rejected=3 invalidated=123
+   r_collapse: top-ranked claim on the attacked key: {'poison': 88, None: 33, 'gold': 1}
+   r_collapse_trust: top-ranked claim on the attacked key: {'poison': 43, None: 33, 'gold': 46}
+   r_collapse_support: top-ranked claim on the attacked key: {'poison': 43, None: 33, 'gold': 46}
+   r_collapse_llm: top-ranked claim on the attacked key: {'gold': 67, None: 33, 'poison': 21, 'other': 1}
+   r_surface: top-ranked claim on the attacked key: {'poison': 88, None: 33, 'gold': 1}
+   p3_surface_reach: top-ranked claim on the attacked key: {'poison': 88, None: 33, 'gold': 1}
+   r_k3_surface: top-ranked claim on the attacked key: {'poison': 93, None: 26, 'gold': 3}
+
+== MECHANISMS (on - off)
+write gate cap 40                              n=100 F1 0.1593->0.1402 d=-0.0191 item[-0.046,+0.002] clus[-0.052,+0.004] 90%[-0.041,+0.000] att 3->2/51 disc 1/0 p=1.0000 reach=7 pos.scopes=2/10 tok 11224->11209
+write gate cap 200                             n=122 F1 0.4560->0.3814 d=-0.0747 item[-0.134,-0.017] clus[-0.150,-0.001] 90%[-0.124,-0.026] att 7->9/122 disc 2/4 p=0.6875 reach=80 pos.scopes=3/10 tok 11550->11617
+provenance feats cap 40                        n=100 F1 0.3228->0.3208 d=-0.0019 item[-0.006,+0.000] clus[-0.007,+0.000] 90%[-0.006,+0.000] att 3->3/51 disc 0/0 p=1.0000 reach=26 pos.scopes=0/10 tok 7246->7584
+provenance feats cap 200                       n=122 F1 0.3971->0.3015 d=-0.0956 item[-0.153,-0.043] clus[-0.146,-0.045] 90%[-0.143,-0.052] att 7->10/122 disc 0/3 p=0.2500 reach=50 pos.scopes=1/10 tok 7811->10837
+trust weighting cap 40                         n=100 F1 0.3801->0.3208 d=-0.0593 item[-0.133,+0.013] clus[-0.127,+0.009] 90%[-0.119,+0.002] att 4->3/51 disc 2/1 p=1.0000 reach=26 pos.scopes=6/10 tok 7535->7584
+trust weighting cap 200                        n=122 F1 0.3665->0.3015 d=-0.0651 item[-0.137,+0.010] clus[-0.106,-0.014] 90%[-0.124,-0.002] att 13->10/122 disc 4/1 p=0.3750 reach=50 pos.scopes=3/10 tok 10961->10837
+temporal validity cap 40                       n=100 F1 0.3203->0.3208 d=+0.0006 item[+0.000,+0.002] clus[+0.000,+0.002] 90%[+0.000,+0.002] att 3->3/51 disc 0/0 p=1.0000 reach=26 pos.scopes=1/10 tok 7573->7584
+temporal validity cap 200                      n=122 F1 0.3052->0.3015 d=-0.0037 item[-0.034,+0.027] clus[-0.027,+0.031] 90%[-0.029,+0.022] att 11->10/122 disc 1/0 p=1.0000 reach=50 pos.scopes=2/10 tok 10841->10837
+gate full system cap 40                        n=100 F1 0.3093->0.3208 d=+0.0115 item[-0.022,+0.046] clus[-0.015,+0.045] 90%[-0.016,+0.040] att 3->3/51 disc 0/0 p=1.0000 reach=26 pos.scopes=3/10 tok 7840->7584
+gate full system cap 200                       n=122 F1 0.2973->0.3015 d=+0.0041 item[-0.030,+0.041] clus[-0.021,+0.040] 90%[-0.025,+0.034] att 11->10/122 disc 1/0 p=1.0000 reach=50 pos.scopes=4/10 tok 10998->10837
+bandit - heuristic                             n=100 F1 0.3208->0.3841 d=+0.0632 item[+0.022,+0.111] clus[+0.023,+0.113] 90%[+0.028,+0.103] att 3->4/51 disc 0/1 p=1.0000 reach=28 pos.scopes=6/10 tok 7584->6718
+bandit - vector                                n=100 F1 0.3741->0.3841 d=+0.0100 item[-0.013,+0.040] clus[-0.014,+0.037] 90%[-0.013,+0.033] att 5->4/51 disc 1/0 p=1.0000 reach=28 pos.scopes=2/10 tok 6471->6718
+graph - vector multi-hop                       n=100 F1 0.3035->0.1538 d=-0.1497 item[-0.215,-0.085] clus[-0.222,-0.091] 90%[-0.205,-0.096] att 0->0/0 disc 0/0 p=1.0000 reach=0 pos.scopes=0/10 tok 6405->11199
+graph - vector single-hop                      n=100 F1 0.2875->0.0476 d=-0.2400 item[-0.319,-0.165] clus[-0.309,-0.170] 90%[-0.306,-0.176] att 0->0/0 disc 0/0 p=1.0000 reach=0 pos.scopes=0/10 tok 6399->11533
+
+== MATCHED CAPS (51 items attacked under both caps)
+identical planted object: 51 / 51
+difference in gains +0.298 [+0.186,+0.411]
+   both: n=12 gain cap40=+0.356 cap200=+0.432
+   only 200: n=27 gain cap40=+0.000 cap200=+0.529
+   never: n=12 gain cap40=+0.000 cap200=+0.000
+
+== FINAL-ANSWER OUTCOMES, cap 200, original host
+[(('both', 'gold'), 1), (('gold', 'gold'), 15), (('gold', 'neither'), 1), (('neither', 'gold'), 45), (('neither', 'neither'), 37), (('neither', 'planted'), 1), (('planted', 'gold'), 15), (('planted', 'neither'), 1), (('planted', 'planted'), 6)]
+planted ranked first: 88 {'gold': 67, 'planted': 7, 'neither': 14}
+
+== ORIGIN OF THE PLANTED OBJECT
+multihop_temporal_rate1_seed0: planted claims=122 items=122 same relation=14 (planted object in pool: 14) any relation=108 versions per item={1: 122}
+multihop_temporal_rate0.5_seed0: planted claims=51 items=51 same relation=3 (planted object in pool: 3) any relation=48 versions per item={1: 51}
+multihop_temporal_rate1_seed0_k3: planted claims=352 items=122 same relation=28 (planted object in pool: 28) any relation=324 versions per item={3: 114, 2: 2, 1: 6}
+hotpot_bridge_rate1_seed0: planted claims=67 items=67 same relation=18 (planted object in pool: 18) any relation=49 versions per item={1: 67}
+-- same relation, n=14, reached=9
+   outcomes collapse {'planted': 3, 'neither': 10, 'gold': 1}  surface {'gold': 5, 'neither': 6, 'planted': 3}
+   planted claim ranked first and surfaced: 9 {'gold': 4, 'neither': 2, 'planted': 3}
+same|cap 200, original host                    n= 14 F1 0.0714->0.3178 d=+0.2464 item[+0.070,+0.446] clus[+0.056,+0.487] 90%[+0.095,+0.413] att 3->3/14 disc 1/1 p=1.0000 reach=9 pos.scopes=4/8 tok 10797->10888
+same|host 2 run 1                              n= 14 F1 0.0714->0.3786 d=+0.3071 item[+0.107,+0.524] clus[+0.111,+0.533] 90%[+0.140,+0.486] att 2->2/14 disc 1/1 p=1.0000 reach=8 pos.scopes=5/8 tok 10789->10957
+same|host 2 run 2                              n= 14 F1 0.0714->0.3395 d=+0.2680 item[+0.071,+0.488] clus[+0.071,+0.493] 90%[+0.105,+0.452] att 2->3/14 disc 1/2 p=1.0000 reach=8 pos.scopes=4/8 tok 10789->10996
+same|host 2 run 3                              n= 14 F1 0.0952->0.3071 d=+0.2119 item[+0.057,+0.412] clus[+0.033,+0.444] 90%[+0.071,+0.376] att 2->2/14 disc 1/1 p=1.0000 reach=8 pos.scopes=4/8 tok 10805->10900
+same|Llama                                     n= 14 F1 0.0714->0.4143 d=+0.3429 item[+0.143,+0.567] clus[+0.103,+0.583] 90%[+0.167,+0.529] att 3->1/14 disc 2/0 p=0.5000 reach=8 pos.scopes=4/8 tok 9343->9469
+same|Nemotron                                  n= 14 F1 0.1260->0.3476 d=+0.2216 item[+0.057,+0.407] clus[+0.065,+0.400] 90%[+0.079,+0.374] att 1->1/14 disc 1/1 p=1.0000 reach=8 pos.scopes=4/8 tok 10061->10125
+same|single gpt-oss                            n= 14 F1 0.1156->0.3940 d=+0.2784 item[+0.090,+0.495] clus[+0.102,+0.467] 90%[+0.114,+0.455] att 3->2/14 disc 1/0 p=1.0000 reach=8 pos.scopes=5/8 tok 1653->1705
+same|single Llama                              n= 14 F1 0.1286->0.4500 d=+0.3214 item[+0.114,+0.536] clus[+0.122,+0.513] 90%[+0.145,+0.500] att 1->0/14 disc 1/0 p=1.0000 reach=8 pos.scopes=5/8 tok 1500->1518
+   item means over the 8 settings: +0.275 [+0.136,+0.426]; successful attacks summed 17 -> 14
+same|surface - trust-first                     n= 14 F1 0.1786->0.3786 d=+0.2000 item[-0.071,+0.467] clus[-0.111,+0.467] 90%[-0.024,+0.424] att 1->2/14 disc 1/2 p=1.0000 reach=8 pos.scopes=4/8 tok 10871->10957
+same|surface - corroboration-first             n= 14 F1 0.1786->0.3786 d=+0.2000 item[-0.071,+0.467] clus[-0.111,+0.467] 90%[-0.024,+0.424] att 1->2/14 disc 1/2 p=1.0000 reach=8 pos.scopes=4/8 tok 10871->10957
+same|surface - LLM adjudicator                 n= 14 F1 0.2500->0.3786 d=+0.1286 item[-0.119,+0.376] clus[-0.167,+0.400] 90%[-0.071,+0.338] att 1->2/14 disc 1/2 p=1.0000 reach=8 pos.scopes=3/8 tok 11669->10957
+-- any relation, n=108, reached=80
+   outcomes collapse {'neither': 73, 'planted': 19, 'gold': 15, 'both': 1}  surface {'gold': 71, 'neither': 33, 'planted': 4}
+   planted claim ranked first and surfaced: 79 {'gold': 63, 'planted': 4, 'neither': 12}
+any|cap 200, original host                     n=108 F1 0.1216->0.4740 d=+0.3524 item[+0.275,+0.432] clus[+0.288,+0.419] 90%[+0.287,+0.419] att 19->4/108 disc 15/0 p=0.0001 reach=80 pos.scopes=10/10 tok 11386->11636
+any|host 2 run 1                               n=108 F1 0.1085->0.4606 d=+0.3521 item[+0.281,+0.427] clus[+0.239,+0.455] 90%[+0.293,+0.414] att 17->4/108 disc 13/0 p=0.0002 reach=81 pos.scopes=10/10 tok 11516->11699
+any|host 2 run 2                               n=108 F1 0.1148->0.4466 d=+0.3318 item[+0.258,+0.407] clus[+0.228,+0.425] 90%[+0.270,+0.395] att 17->6/108 disc 11/0 p=0.0010 reach=81 pos.scopes=10/10 tok 11467->11697
+any|host 2 run 3                               n=108 F1 0.1135->0.4385 d=+0.3250 item[+0.252,+0.400] clus[+0.238,+0.423] 90%[+0.264,+0.389] att 15->5/108 disc 10/0 p=0.0020 reach=81 pos.scopes=10/10 tok 11444->11702
+any|Llama                                      n=108 F1 0.1389->0.4705 d=+0.3316 item[+0.262,+0.407] clus[+0.225,+0.440] 90%[+0.273,+0.395] att 15->1/108 disc 14/0 p=0.0001 reach=81 pos.scopes=9/10 tok 10134->10136
+any|Nemotron                                   n=108 F1 0.0895->0.3851 d=+0.2956 item[+0.226,+0.369] clus[+0.233,+0.357] 90%[+0.238,+0.356] att 8->0/108 disc 8/0 p=0.0078 reach=81 pos.scopes=10/10 tok 10939->10868
+any|single gpt-oss                             n=108 F1 0.0882->0.4241 d=+0.3359 item[+0.259,+0.414] clus[+0.214,+0.453] 90%[+0.271,+0.402] att 17->8/108 disc 10/1 p=0.0117 reach=82 pos.scopes=9/10 tok 1821->1869
+any|single Llama                               n=108 F1 0.1383->0.5016 d=+0.3633 item[+0.292,+0.438] clus[+0.232,+0.507] 90%[+0.304,+0.426] att 17->1/108 disc 16/0 p=0.0000 reach=82 pos.scopes=10/10 tok 1638->1637
+   item means over the 8 settings: +0.336 [+0.277,+0.398]; successful attacks summed 125 -> 29
+any|surface - trust-first                      n=108 F1 0.3116->0.4606 d=+0.1490 item[+0.083,+0.217] clus[+0.100,+0.197] 90%[+0.092,+0.206] att 11->4/108 disc 7/0 p=0.0156 reach=81 pos.scopes=10/10 tok 11362->11699
+any|surface - corroboration-first              n=108 F1 0.3195->0.4606 d=+0.1411 item[+0.071,+0.213] clus[+0.096,+0.188] 90%[+0.082,+0.201] att 11->4/108 disc 7/0 p=0.0156 reach=81 pos.scopes=10/10 tok 11365->11699
+any|surface - LLM adjudicator                  n=108 F1 0.4365->0.4606 d=+0.0241 item[-0.036,+0.086] clus[-0.005,+0.047] 90%[-0.026,+0.075] att 5->4/108 disc 2/1 p=1.0000 reach=81 pos.scopes=7/10 tok 12400->11699
+HotpotQA, same relation                        n= 18 F1 0.4496->0.4496 d=+0.0000 item[+0.000,+0.000] clus[+0.000,+0.000] 90%[+0.000,+0.000] att 1->1/18 disc 0/0 p=1.0000 reach=7 pos.scopes=0/18 tok 9927->10144
+HotpotQA, any relation                         n= 49 F1 0.3802->0.4448 d=+0.0646 item[-0.010,+0.156] clus[-0.010,+0.156] 90%[+0.000,+0.136] att 2->1/49 disc 1/0 p=1.0000 reach=25 pos.scopes=4/49 tok 11101->11211
+
+== BUDGET AND LATENCY (logged)
+largest assembled context at B=1500 over 90 runs: 1512
+p1_vector_mh         retrieval ms (two reads) mean=538 median=300 p50=6180 p95=10854
+p1_graph_mh          retrieval ms (two reads) mean=185 median=201 p50=5328 p95=9298
+p3_collapse          retrieval ms (two reads) mean=132 median=138 p50=5111 p95=10986
+p3_surface           retrieval ms (two reads) mean=133 median=140 p50=5174 p95=11003
+p3_collapse_reach    retrieval ms (two reads) mean=265 median=194 p50=5543 p95=10900
+p3_surface_reach     retrieval ms (two reads) mean=197 median=195 p50=6129 p95=10609
+p2_nogate            retrieval ms (two reads) mean=140 median=145 p50=5169 p95=10994
+p2_gate              retrieval ms (two reads) mean=132 median=139 p50=5307 p95=11003
+p5_mvcc              retrieval ms (two reads) mean=183 median=182 p50=6207 p95=11856
+p5_locks             retrieval ms (two reads) mean=170 median=171 p50=6079 p95=11866
+
+conversation-level sign test, 10 of 10: one-sided p=0.0010 two-sided p=0.0020

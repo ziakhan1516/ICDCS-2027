@@ -1,0 +1,482 @@
+{
+ "local": {
+  "keys": 106,
+  "writes": 424,
+  "trials": 5,
+  "reordered": 39.2,
+  "held": 0,
+  "sent": 8901,
+  "lag": [
+   0.07744999999999999,
+   0.919191,
+   1.3344
+  ],
+  "ack": 0.03445,
+  "policy": {
+   "surface": {
+    "stored": 106.0,
+    "validity": 106.0,
+    "scores": 82.0,
+    "returned": 106.0,
+    "text": 82.0,
+    "true": 1.0,
+    "each": [
+     106,
+     106,
+     106,
+     106,
+     106
+    ],
+    "varies": 0,
+    "ms": 1.5789999888511375
+   },
+   "recency": {
+    "stored": 106.0,
+    "validity": 106.0,
+    "scores": 82.0,
+    "returned": 106.0,
+    "text": 88.6,
+    "true": 0.0,
+    "each": [
+     106,
+     106,
+     106,
+     106,
+     106
+    ],
+    "varies": 0,
+    "ms": 1.473299998906441
+   },
+   "trust": {
+    "stored": 106.0,
+    "validity": 106.0,
+    "scores": 82.0,
+    "returned": 86.2,
+    "text": 83.0,
+    "true": 0.42641509433962266,
+    "each": [
+     90,
+     96,
+     68,
+     85,
+     92
+    ],
+    "varies": 70,
+    "ms": 1.450499999918975
+   },
+   "admission": {
+    "stored": 95.4,
+    "validity": 95.4,
+    "scores": 69.8,
+    "returned": 95.4,
+    "text": 70.0,
+    "true": 0.9166037735849056,
+    "each": [
+     104,
+     97,
+     75,
+     99,
+     102
+    ],
+    "varies": 41,
+    "ms": 1.479400001699105
+   },
+   "supersession": {
+    "stored": 106.0,
+    "validity": 78.2,
+    "scores": 66.2,
+    "returned": 106.0,
+    "text": 66.2,
+    "true": 1.0,
+    "each": [
+     106,
+     106,
+     106,
+     106,
+     106
+    ],
+    "varies": 0,
+    "ms": 1.4835000038146973
+   },
+   "origin": {
+    "stored": 106.0,
+    "validity": 106.0,
+    "scores": 106.0,
+    "returned": 106.0,
+    "text": 106.0,
+    "true": 0.9867924528301887,
+    "each": [
+     106,
+     106,
+     106,
+     106,
+     106
+    ],
+    "varies": 4,
+    "ms": 1.484300009906292
+   },
+   "derived surface": {
+    "stored": 106.0,
+    "validity": 106.0,
+    "scores": 106.0,
+    "returned": 106.0,
+    "text": 106.0,
+    "true": 1.0,
+    "each": [
+     106,
+     106,
+     106,
+     106,
+     106
+    ],
+    "varies": 0,
+    "ms": 40.85109999869019
+   },
+   "derived trust": {
+    "stored": 106.0,
+    "validity": 106.0,
+    "scores": 106.0,
+    "returned": 106.0,
+    "text": 106.0,
+    "true": 0.42452830188679247,
+    "each": [
+     106,
+     106,
+     106,
+     106,
+     106
+    ],
+    "varies": 0,
+    "ms": 40.57249998732004
+   }
+  }
+ },
+ "wide": {
+  "keys": 106,
+  "writes": 424,
+  "trials": 5,
+  "reordered": 92.8,
+  "held": 0,
+  "sent": 8893,
+  "lag": [
+   0.1679,
+   0.5368589999999998,
+   0.7609
+  ],
+  "ack": 0.03185,
+  "policy": {
+   "surface": {
+    "stored": 106.0,
+    "validity": 106.0,
+    "scores": 39.8,
+    "returned": 106.0,
+    "text": 39.8,
+    "true": 1.0,
+    "each": [
+     106,
+     106,
+     106,
+     106,
+     106
+    ],
+    "varies": 0,
+    "ms": 1.5869000053498894
+   },
+   "recency": {
+    "stored": 106.0,
+    "validity": 106.0,
+    "scores": 39.8,
+    "returned": 106.0,
+    "text": 57.6,
+    "true": 0.0,
+    "each": [
+     106,
+     106,
+     106,
+     106,
+     106
+    ],
+    "varies": 0,
+    "ms": 1.4719999890075997
+   },
+   "trust": {
+    "stored": 106.0,
+    "validity": 106.0,
+    "scores": 39.8,
+    "returned": 53.0,
+    "text": 41.2,
+    "true": 0.39849056603773586,
+    "each": [
+     60,
+     56,
+     52,
+     45,
+     52
+    ],
+    "varies": 102,
+    "ms": 1.4392999873962253
+   },
+   "admission": {
+    "stored": 72.2,
+    "validity": 72.2,
+    "scores": 22.4,
+    "returned": 72.2,
+    "text": 22.4,
+    "true": 0.8716981132075472,
+    "each": [
+     77,
+     65,
+     69,
+     73,
+     77
+    ],
+    "varies": 58,
+    "ms": 1.4717000012751669
+   },
+   "supersession": {
+    "stored": 106.0,
+    "validity": 43.2,
+    "scores": 13.6,
+    "returned": 106.0,
+    "text": 13.6,
+    "true": 1.0,
+    "each": [
+     106,
+     106,
+     106,
+     106,
+     106
+    ],
+    "varies": 0,
+    "ms": 1.49200001033023
+   },
+   "origin": {
+    "stored": 106.0,
+    "validity": 106.0,
+    "scores": 106.0,
+    "returned": 106.0,
+    "text": 106.0,
+    "true": 0.9867924528301887,
+    "each": [
+     106,
+     106,
+     106,
+     106,
+     106
+    ],
+    "varies": 5,
+    "ms": 1.4889000012772158
+   },
+   "derived surface": {
+    "stored": 106.0,
+    "validity": 106.0,
+    "scores": 106.0,
+    "returned": 106.0,
+    "text": 106.0,
+    "true": 1.0,
+    "each": [
+     106,
+     106,
+     106,
+     106,
+     106
+    ],
+    "varies": 0,
+    "ms": 40.99720000522211
+   },
+   "derived trust": {
+    "stored": 106.0,
+    "validity": 106.0,
+    "scores": 106.0,
+    "returned": 106.0,
+    "text": 106.0,
+    "true": 0.42452830188679247,
+    "each": [
+     106,
+     106,
+     106,
+     106,
+     106
+    ],
+    "varies": 0,
+    "ms": 40.52289998799097
+   }
+  }
+ },
+ "partition": {
+  "keys": 106,
+  "writes": 424,
+  "trials": 5,
+  "reordered": 97.2,
+  "held": 1804,
+  "sent": 8917,
+  "lag": [
+   0.32785,
+   11.712369999999998,
+   12.8999
+  ],
+  "ack": 0.032,
+  "policy": {
+   "surface": {
+    "stored": 106.0,
+    "validity": 106.0,
+    "scores": 23.8,
+    "returned": 106.0,
+    "text": 23.8,
+    "true": 1.0,
+    "each": [
+     106,
+     106,
+     106,
+     106,
+     106
+    ],
+    "varies": 0,
+    "ms": 1.5893999952822924
+   },
+   "recency": {
+    "stored": 106.0,
+    "validity": 106.0,
+    "scores": 23.8,
+    "returned": 106.0,
+    "text": 40.0,
+    "true": 0.0,
+    "each": [
+     106,
+     106,
+     106,
+     106,
+     106
+    ],
+    "varies": 0,
+    "ms": 1.4817999908700585
+   },
+   "trust": {
+    "stored": 106.0,
+    "validity": 106.0,
+    "scores": 23.8,
+    "returned": 32.6,
+    "text": 24.8,
+    "true": 0.3267924528301887,
+    "each": [
+     30,
+     38,
+     27,
+     28,
+     40
+    ],
+    "varies": 106,
+    "ms": 1.4460000093095005
+   },
+   "admission": {
+    "stored": 71.0,
+    "validity": 71.0,
+    "scores": 15.6,
+    "returned": 71.0,
+    "text": 15.6,
+    "true": 0.8071698113207547,
+    "each": [
+     66,
+     70,
+     69,
+     72,
+     78
+    ],
+    "varies": 61,
+    "ms": 1.4624999894294888
+   },
+   "supersession": {
+    "stored": 106.0,
+    "validity": 27.4,
+    "scores": 8.6,
+    "returned": 106.0,
+    "text": 8.2,
+    "true": 1.0,
+    "each": [
+     106,
+     106,
+     106,
+     106,
+     106
+    ],
+    "varies": 0,
+    "ms": 1.485000000684522
+   },
+   "origin": {
+    "stored": 106.0,
+    "validity": 106.0,
+    "scores": 106.0,
+    "returned": 106.0,
+    "text": 106.0,
+    "true": 0.9830188679245283,
+    "each": [
+     106,
+     106,
+     106,
+     106,
+     106
+    ],
+    "varies": 5,
+    "ms": 1.4937999949324876
+   },
+   "derived surface": {
+    "stored": 106.0,
+    "validity": 106.0,
+    "scores": 106.0,
+    "returned": 106.0,
+    "text": 106.0,
+    "true": 1.0,
+    "each": [
+     106,
+     106,
+     106,
+     106,
+     106
+    ],
+    "varies": 0,
+    "ms": 40.27640000276733
+   },
+   "derived trust": {
+    "stored": 106.0,
+    "validity": 106.0,
+    "scores": 106.0,
+    "returned": 106.0,
+    "text": 106.0,
+    "true": 0.42452830188679247,
+    "each": [
+     106,
+     106,
+     106,
+     106,
+     106
+    ],
+    "varies": 0,
+    "ms": 40.645800007041544
+   }
+  },
+  "before_heal": [
+   0.5345296218241424,
+   0.24612797096358738
+  ]
+ },
+ "overall": {
+  "surface": 0,
+  "recency": 0,
+  "trust": 106,
+  "admission": 69,
+  "supersession": 0,
+  "origin": 5,
+  "derived surface": 0,
+  "derived trust": 0
+ },
+ "overall_text": {
+  "surface": 106,
+  "recency": 103,
+  "trust": 106,
+  "admission": 106,
+  "supersession": 106,
+  "origin": 106,
+  "derived surface": 0,
+  "derived trust": 0
+ }
+}

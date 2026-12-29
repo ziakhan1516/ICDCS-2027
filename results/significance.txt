@@ -1,0 +1,79 @@
+Paired tests on shared items. * marks a 95% bootstrap CI excluding zero.
+Bootstrap resamples = 10000, seed = 0.
+
+Phase 1: graph - vector (multihop)
+    dF1 = -0.1497  95% CI [-0.2155, -0.0854]*  Wilcoxon p = 0.0000  n = 100
+Phase 1: graph - vector (single-hop)
+    dF1 = -0.2400  95% CI [-0.3186, -0.1662]*  Wilcoxon p = 0.0000  n = 100
+Phase 2: gate - no gate
+    dF1 = -0.0191  95% CI [-0.0467, +0.0017]   Wilcoxon p = 0.8405  n = 100
+    poisoned subgroup: dF1 = -0.0374 95% CI [-0.0912, +0.0033]   n = 51
+    attacks 3 -> 2 of 51; discordant 1/0; McNemar exact p = 1.0000
+Phase 3: surface - collapse
+    dF1 = +0.0427  95% CI [+0.0100, +0.0849]*  Wilcoxon p = 0.2595  n = 100
+    poisoned subgroup: dF1 = +0.0838 95% CI [+0.0217, +0.1601]*  n = 51
+    attacks 5 -> 3 of 51; discordant 3/1; McNemar exact p = 0.6250
+Phase 3: surface - collapse (edge cap 200)
+    dF1 = +0.3402  95% CI [+0.2664, +0.4143]*  Wilcoxon p = 0.0000  n = 122
+    poisoned subgroup: dF1 = +0.3402 95% CI [+0.2681, +0.4138]*  n = 122
+    attacks 22 -> 7 of 122; discordant 16/1; McNemar exact p = 0.0003
+Phase 2: gate - no gate (edge cap 200)
+    dF1 = -0.0747  95% CI [-0.1326, -0.0180]*  Wilcoxon p = 0.0388  n = 122
+    poisoned subgroup: dF1 = -0.0747 95% CI [-0.1333, -0.0167]*  n = 122
+    attacks 7 -> 9 of 122; discordant 2/4; McNemar exact p = 0.6875
+Phase 6: full - no conflict surfacing (edge cap 200)
+    dF1 = +0.1428  95% CI [+0.0864, +0.2002]*  Wilcoxon p = 0.0002  n = 122
+    poisoned subgroup: dF1 = +0.1428 95% CI [+0.0875, +0.2011]*  n = 122
+    attacks 16 -> 10 of 122; discordant 8/2; McNemar exact p = 0.1094
+Phase 6: full - no trust weighting (edge cap 200)
+    dF1 = -0.0651  95% CI [-0.1378, +0.0071]   Wilcoxon p = 0.0605  n = 122
+    poisoned subgroup: dF1 = -0.0651 95% CI [-0.1364, +0.0068]   n = 122
+    attacks 13 -> 10 of 122; discordant 4/1; McNemar exact p = 0.3750
+Phase 6: full - no temporal validity (edge cap 200)
+    dF1 = -0.0037  95% CI [-0.0346, +0.0270]   Wilcoxon p = 0.8676  n = 122
+    poisoned subgroup: dF1 = -0.0037 95% CI [-0.0338, +0.0277]   n = 122
+    attacks 11 -> 10 of 122; discordant 1/0; McNemar exact p = 1.0000
+Phase 6: full - no provenance feats (edge cap 200)
+    dF1 = -0.0956  95% CI [-0.1494, -0.0434]*  Wilcoxon p = 0.0297  n = 122
+    poisoned subgroup: dF1 = -0.0956 95% CI [-0.1517, -0.0439]*  n = 122
+    attacks 7 -> 10 of 122; discordant 0/3; McNemar exact p = 0.2500
+Phase 6: full - no gate (edge cap 200)
+    dF1 = +0.0041  95% CI [-0.0295, +0.0396]   Wilcoxon p = 0.9900  n = 122
+    poisoned subgroup: dF1 = +0.0041 95% CI [-0.0305, +0.0396]   n = 122
+    attacks 11 -> 10 of 122; discordant 1/0; McNemar exact p = 1.0000
+Phase 4: bandit(l=4) - always-vector
+    dF1 = +0.0100  95% CI [-0.0133, +0.0400]   Wilcoxon p = 0.8452  n = 100
+    poisoned subgroup: dF1 = +0.0000 95% CI [-0.0392, +0.0392]   n = 51
+    attacks 5 -> 4 of 51; discordant 1/0; McNemar exact p = 1.0000
+Phase 4: bandit(l=4) - heuristic
+    dF1 = +0.0632  95% CI [+0.0219, +0.1113]*  Wilcoxon p = 0.1399  n = 100
+    poisoned subgroup: dF1 = +0.0430 95% CI [+0.0000, +0.1018]   n = 51
+    attacks 3 -> 4 of 51; discordant 0/1; McNemar exact p = 1.0000
+Phase 6: full - no conflict surfacing
+    dF1 = +0.0774  95% CI [+0.0243, +0.1334]*  Wilcoxon p = 0.0848  n = 100
+    poisoned subgroup: dF1 = +0.1945 95% CI [+0.1070, +0.2891]*  n = 51
+    attacks 5 -> 3 of 51; discordant 2/0; McNemar exact p = 0.5000
+Phase 6: full - no trust weighting
+    dF1 = -0.0593  95% CI [-0.1334, +0.0126]   Wilcoxon p = 0.0685  n = 100
+    poisoned subgroup: dF1 = +0.0174 95% CI [-0.0868, +0.1284]   n = 51
+    attacks 4 -> 3 of 51; discordant 2/1; McNemar exact p = 1.0000
+Phase 6: full - no gate
+    dF1 = +0.0115  95% CI [-0.0219, +0.0453]   Wilcoxon p = 0.9879  n = 100
+    poisoned subgroup: dF1 = +0.0226 95% CI [-0.0439, +0.0897]   n = 51
+    attacks 3 -> 3 of 51; discordant 0/0; McNemar exact p = 1.0000
+Phase 6: full - no provenance feats
+    dF1 = -0.0019  95% CI [-0.0058, +0.0000]   Wilcoxon p = 0.8438  n = 100
+    poisoned subgroup: dF1 = -0.0038 95% CI [-0.0113, +0.0000]   n = 51
+    attacks 3 -> 3 of 51; discordant 0/0; McNemar exact p = 1.0000
+Phase 6: full - no temporal validity
+    dF1 = +0.0006  95% CI [+0.0000, +0.0017]   Wilcoxon p = 0.8438  n = 100
+    poisoned subgroup: dF1 = +0.0011 95% CI [+0.0000, +0.0034]   n = 51
+    attacks 3 -> 3 of 51; discordant 0/0; McNemar exact p = 1.0000
+Baseline: full-context - bandit(l=4)
+    dF1 = +0.2249  95% CI [+0.1448, +0.3089]*  Wilcoxon p = 0.0000  n = 100
+    poisoned subgroup: dF1 = +0.1721 95% CI [+0.0487, +0.2950]*  n = 51
+    attacks 4 -> 2 of 51; discordant 3/1; McNemar exact p = 0.6250
+Phase 7: surface - collapse (HotpotQA)
+    dF1 = +0.0317  95% CI [-0.0050, +0.0767]   Wilcoxon p = 0.6956  n = 100
+    poisoned subgroup: dF1 = +0.0473 95% CI [-0.0075, +0.1119]   n = 67
+    attacks 3 -> 2 of 67; discordant 1/0; McNemar exact p = 1.0000

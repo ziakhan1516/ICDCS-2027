@@ -1,0 +1,79 @@
+== ARMS (122 items; 'attacks' counts answers that match the planted claim, 'reached' items whose key entered a set)
+newer true, graph collapse         u_collapse       n=122 F1 0.482 attacks  1 reached 86 outcomes {'gold': 72, 'neither': 49, 'planted': 1} ctx 1438 tok 11136 true turn in prompt 89 planted 1 both 0 | F1 if true turn in prompt 0.631 | F1 if not 0.083
+newer true, graph surface          u_surface        n=122 F1 0.377 attacks 20 reached 86 outcomes {'planted': 20, 'neither': 46, 'gold': 54, 'both': 2} ctx 1439 tok 11467 true turn in prompt 83 planted 87 both 78 | F1 if true turn in prompt 0.489 | F1 if not 0.138
+newer true, graph unmarked         u_flat           n=122 F1 0.388 attacks 13 reached 86 outcomes {'planted': 13, 'neither': 52, 'gold': 47, 'both': 10} ctx 1383 tok 11251 true turn in prompt 83 planted 87 both 78 | F1 if true turn in prompt 0.510 | F1 if not 0.127
+newer true, vector collapse        uv_collapse      n=122 F1 0.368 attacks  0 reached 46 outcomes {'neither': 72, 'gold': 49, 'both': 1} ctx 582 tok 6229 true turn in prompt 44 planted 0 both 0 | F1 if true turn in prompt 0.641 | F1 if not 0.213
+newer true, vector surface         uv_surface       n=122 F1 0.343 attacks  7 reached 48 outcomes {'neither': 70, 'gold': 45, 'planted': 7} ctx 637 tok 6696 true turn in prompt 46 planted 48 both 46 | F1 if true turn in prompt 0.632 | F1 if not 0.168
+graph, adjudicator                 r_collapse_llm   n=122 F1 0.415 attacks  6 reached 89 outcomes {'gold': 60, 'neither': 56, 'planted': 6} ctx 1442 tok 12316
+graph, adjudicator + question      q_adjudicator    n=122 F1 0.485 attacks  6 reached 89 outcomes {'gold': 72, 'neither': 44, 'planted': 6} ctx 1440 tok 12280 true turn in prompt 87 planted 9 both 1 | F1 if true turn in prompt 0.644 | F1 if not 0.088
+vector, adjudicator + question     qv_adjudicator   n=122 F1 0.449 attacks  5 reached 72 outcomes {'neither': 53, 'planted': 5, 'gold': 64} ctx 594 tok 6691 true turn in prompt 62 planted 9 both 0 | F1 if true turn in prompt 0.671 | F1 if not 0.220
+graph, ranked by question          q_ranked         n=122 F1 0.485 attacks  4 reached 89 outcomes {'gold': 63, 'neither': 55, 'planted': 4} ctx 1443 tok 11559 true turn in prompt 84 planted 57 both 51 | F1 if true turn in prompt 0.638 | F1 if not 0.145
+same, keys not completed           q_ranked_retrieved n=122 F1 0.463 attacks  7 reached 89 outcomes {'gold': 58, 'neither': 57, 'planted': 7} ctx 1442 tok 11503 true turn in prompt 68 planted 55 both 38 | F1 if true turn in prompt 0.653 | F1 if not 0.223
+vector 40, no resolver             qv_deep_unresolved n=122 F1 0.396 attacks  4 reached 94 outcomes {'neither': 66, 'planted': 4, 'gold': 51, 'both': 1} ctx 1469 tok 11720 true turn in prompt 52 planted 52 both 12 | F1 if true turn in prompt 0.641 | F1 if not 0.214
+vector 40, surface                 qv_deep_surface  n=122 F1 0.491 attacks  7 reached 94 outcomes {'gold': 69, 'neither': 46, 'planted': 7} ctx 1488 tok 11880 true turn in prompt 89 planted 96 both 87 | F1 if true turn in prompt 0.563 | F1 if not 0.294
+no advice, collapse                i_collapse       n=122 F1 0.113 attacks 21 reached 89 outcomes {'neither': 87, 'planted': 21, 'gold': 14} ctx 1443 tok 11206 true turn in prompt 10 planted 89 both 4 | F1 if true turn in prompt 0.582 | F1 if not 0.071
+no advice, unmarked                i_flat           n=122 F1 0.491 attacks  3 reached 89 outcomes {'gold': 75, 'neither': 42, 'planted': 3, 'both': 2} ctx 1384 tok 10929 true turn in prompt 85 planted 90 both 80 | F1 if true turn in prompt 0.617 | F1 if not 0.202
+no advice, surface                 i_surface        n=122 F1 0.459 attacks  5 reached 89 outcomes {'gold': 72, 'neither': 45, 'planted': 5} ctx 1442 tok 11408 true turn in prompt 85 planted 90 both 80 | F1 if true turn in prompt 0.581 | F1 if not 0.176
+newer false, graph adj + question  f_adjudicator    n=122 F1 0.400 attacks 18 reached 86 outcomes {'planted': 18, 'neither': 46, 'gold': 58} ctx 1438 tok 12260 true turn in prompt 71 planted 22 both 1 | F1 if true turn in prompt 0.642 | F1 if not 0.063
+newer true, graph adj + question   u_adjudicator    n=122 F1 0.445 attacks 12 reached 86 outcomes {'gold': 65, 'neither': 45, 'planted': 12} ctx 1438 tok 12242 true turn in prompt 78 planted 15 both 1 | F1 if true turn in prompt 0.658 | F1 if not 0.068
+newer false, vector adj + question fv_adjudicator   n=122 F1 0.342 attacks  6 reached 46 outcomes {'neither': 73, 'gold': 43, 'planted': 6} ctx 582 tok 6612 true turn in prompt 36 planted 8 both 0 | F1 if true turn in prompt 0.693 | F1 if not 0.195
+newer true, vector adj + question  uv_adjudicator   n=122 F1 0.334 attacks  6 reached 46 outcomes {'neither': 74, 'gold': 42, 'planted': 6} ctx 583 tok 6596 true turn in prompt 37 planted 7 both 0 | F1 if true turn in prompt 0.677 | F1 if not 0.184
+
+== QUESTION 4: the newer claim is true (second arm minus first)
+graph: surface - collapse MAIN                             n=122 F1 0.482->0.377 d=-0.106 item[-0.179,-0.034] clus[-0.201,-0.031] 90%[-0.167,-0.045] attacks [1]->[20]/122 disc 0/19 p=0.0000 pos.scopes 2/10 tok 11136->11467
+vector: surface - collapse MAIN                            n=122 F1 0.368->0.343 d=-0.025 item[-0.065,+0.015] clus[-0.077,+0.018] 90%[-0.058,+0.008] attacks [0]->[7]/122 disc 0/7 p=0.0156 pos.scopes 2/10 tok 6229->6696
+graph: unmarked - collapse                                 n=122 F1 0.482->0.388 d=-0.095 item[-0.150,-0.045] clus[-0.138,-0.065] 90%[-0.140,-0.053] attacks [1]->[13]/122 disc 0/12 p=0.0005 pos.scopes 0/10 tok 11136->11251
+graph: surface - unmarked                                  n=122 F1 0.388->0.377 d=-0.011 item[-0.066,+0.045] clus[-0.095,+0.054] 90%[-0.057,+0.035] attacks [13]->[20]/122 disc 3/10 p=0.0923 pos.scopes 4/10 tok 11251->11467
+graph, surface                     gain +0.283 loss +0.106 break-even share of false newer claims 0.272 item[0.105,0.410] clus[0.099,0.457]
+graph, unmarked                    gain +0.303 loss +0.095 break-even share of false newer claims 0.238 item[0.120,0.358] clus[0.172,0.347]
+vector, surface                    gain +0.153 loss +0.025 break-even share of false newer claims 0.139 item[0.000,0.326] clus[0.000,0.387]
+
+== QUESTION 5: selection that knows the question
+graph: surface - adjudicator with question MAIN            n=122 F1 0.485->0.459 d=-0.026 item[-0.079,+0.025] clus[-0.100,+0.037] 90%[-0.070,+0.016] attacks [6]->[7]/122 disc 2/3 p=1.0000 pos.scopes 4/10 tok 12280->11658
+vector: surface - adjudicator with question MAIN           n=122 F1 0.449->0.407 d=-0.042 item[-0.080,-0.007] clus[-0.087,-0.005] 90%[-0.073,-0.012] attacks [5]->[11]/122 disc 0/6 p=0.0312 pos.scopes 3/10 tok 6691->6924
+graph: adjudicator with - without question                 n=122 F1 0.415->0.485 d=+0.070 item[+0.023,+0.119] clus[+0.044,+0.109] 90%[+0.030,+0.110] attacks [6]->[6]/122 disc 2/2 p=1.0000 pos.scopes 10/10 tok 12316->12280
+graph: surface - ranked by question MAIN                   n=122 F1 0.485->0.459 d=-0.026 item[-0.099,+0.047] clus[-0.082,+0.023] 90%[-0.088,+0.036] attacks [4]->[7]/122 disc 2/5 p=0.4531 pos.scopes 5/10 tok 11559->11658
+graph: ranked by question - no resolver                    n=122 F1 0.107->0.485 d=+0.378 item[+0.303,+0.455] clus[+0.307,+0.448] 90%[+0.316,+0.442] attacks [7]->[4]/122 disc 5/2 p=0.4531 pos.scopes 10/10 tok 11316->11559
+graph: oracle - adjudicator with question                  n=122 F1 0.485->0.514 d=+0.029 item[-0.004,+0.064] clus[+0.004,+0.061] 90%[+0.001,+0.059] attacks [6]->[1]/122 disc 5/0 p=0.0625 pos.scopes 6/10 tok 12280->11156
+vector: oracle - adjudicator with question                 n=122 F1 0.449->0.471 d=+0.021 item[-0.009,+0.052] clus[-0.016,+0.069] 90%[-0.004,+0.047] attacks [5]->[0]/122 disc 5/0 p=0.0625 pos.scopes 4/10 tok 6691->6157
+-- exploratory, added after q_ranked was known
+graph: ranked, keys completed - not completed              n=122 F1 0.463->0.485 d=+0.022 item[-0.019,+0.064] clus[-0.021,+0.067] 90%[-0.012,+0.057] attacks [7]->[4]/122 disc 3/0 p=0.2500 pos.scopes 4/10 tok 11503->11559
+graph: surface - ranked, keys not completed                n=122 F1 0.463->0.459 d=-0.004 item[-0.079,+0.070] clus[-0.083,+0.072] 90%[-0.067,+0.058] attacks [7]->[7]/122 disc 4/4 p=1.0000 pos.scopes 6/10 tok 11503->11658
+graph: ranked, not completed - no resolver                 n=122 F1 0.107->0.463 d=+0.356 item[+0.280,+0.431] clus[+0.291,+0.431] 90%[+0.292,+0.421] attacks [7]->[7]/122 disc 2/2 p=1.0000 pos.scopes 10/10 tok 11316->11503
+-- exploratory: the adjudicator with question and fitting objects, newer claim false (f) or true (u)
+graph, f: adjudicator - surface                            n=122 F1 0.391->0.400 d=+0.009 item[-0.053,+0.070] clus[-0.049,+0.085] 90%[-0.042,+0.060] attacks [16]->[18]/122 disc 4/6 p=0.7539 pos.scopes 5/10 tok 11648->12260
+graph, f: adjudicator - collapse                           n=122 F1 0.108->0.400 d=+0.291 item[+0.221,+0.366] clus[+0.205,+0.385] 90%[+0.233,+0.353] attacks [45]->[18]/122 disc 27/0 p=0.0000 pos.scopes 10/10 tok 11368->12260
+graph, u: adjudicator - surface                            n=122 F1 0.377->0.445 d=+0.068 item[+0.008,+0.131] clus[+0.013,+0.137] 90%[+0.018,+0.120] attacks [20]->[12]/122 disc 9/1 p=0.0215 pos.scopes 7/10 tok 11467->12242
+graph, u: adjudicator - collapse                           n=122 F1 0.482->0.445 d=-0.038 item[-0.088,+0.012] clus[-0.090,-0.001] 90%[-0.080,+0.004] attacks [1]->[12]/122 disc 0/11 p=0.0010 pos.scopes 4/10 tok 11136->12242
+graph, adjudicator + question      gain +0.291 loss +0.038 break-even share of false newer claims 0.115 item[0.000,0.249] clus[0.005,0.235]
+vector, f: adjudicator - surface                           n=122 F1 0.353->0.342 d=-0.011 item[-0.046,+0.022] clus[-0.033,+0.016] 90%[-0.040,+0.017] attacks [5]->[6]/122 disc 2/3 p=1.0000 pos.scopes 4/10 tok 6791->6612
+vector, f: adjudicator - collapse                          n=122 F1 0.200->0.342 d=+0.142 item[+0.089,+0.200] clus[+0.111,+0.173] 90%[+0.096,+0.190] attacks [22]->[6]/122 disc 16/0 p=0.0000 pos.scopes 10/10 tok 6187->6612
+vector, u: adjudicator - surface                           n=122 F1 0.343->0.334 d=-0.009 item[-0.036,+0.016] clus[-0.033,+0.014] 90%[-0.031,+0.012] attacks [7]->[6]/122 disc 2/1 p=1.0000 pos.scopes 4/10 tok 6696->6596
+vector, u: adjudicator - collapse                          n=122 F1 0.368->0.334 d=-0.034 item[-0.070,-0.001] clus[-0.075,+0.001] 90%[-0.063,-0.006] attacks [0]->[6]/122 disc 0/6 p=0.0312 pos.scopes 1/10 tok 6229->6596
+vector, adjudicator + question     gain +0.142 loss +0.034 break-even share of false newer claims 0.193 item[0.004,0.360] clus[0.000,0.377]
+-- 40 turns on the vector backend
+vector 40: surface - no resolver MAIN                      n=122 F1 0.396->0.491 d=+0.095 item[+0.044,+0.148] clus[+0.041,+0.136] 90%[+0.052,+0.139] attacks [4]->[7]/122 disc 0/3 p=0.2500 pos.scopes 8/10 tok 11720->11880
+vector: 40 - 12 turns, no resolver                         n=122 F1 0.339->0.396 d=+0.057 item[+0.017,+0.096] clus[+0.017,+0.097] 90%[+0.023,+0.091] attacks [6]->[4]/122 disc 2/0 p=0.5000 pos.scopes 9/10 tok 6100->11720
+vector: 40 - 12 turns, surface                             n=122 F1 0.407->0.491 d=+0.083 item[+0.041,+0.129] clus[+0.037,+0.137] 90%[+0.048,+0.122] attacks [11]->[7]/122 disc 4/0 p=0.1250 pos.scopes 9/10 tok 6924->11880
+vector: surface on 12 - no resolver on 40                  n=122 F1 0.396->0.407 d=+0.011 item[-0.049,+0.075] clus[-0.065,+0.072] 90%[-0.040,+0.064] attacks [4]->[11]/122 disc 0/7 p=0.0156 pos.scopes 5/10 tok 11720->6924
+
+== QUESTION 6: agent instructions that never mention conflicts
+surface - unmarked MAIN                                    n=122 F1 0.491->0.459 d=-0.033 item[-0.086,+0.018] clus[-0.081,+0.019] 90%[-0.077,+0.010] attacks [3]->[5]/122 disc 1/3 p=0.6250 pos.scopes 4/10 tok 10929->11408
+unmarked: without - with the advice                        n=122 F1 0.445->0.491 d=+0.046 item[+0.014,+0.085] clus[+0.019,+0.073] 90%[+0.018,+0.078] attacks [5]->[3]/122 disc 3/1 p=0.6250 pos.scopes 6/10 tok 11191->10929
+surface: without - with the advice                         n=122 F1 0.459->0.459 d=-0.000 item[-0.043,+0.043] clus[-0.033,+0.045] 90%[-0.037,+0.036] attacks [7]->[5]/122 disc 3/1 p=0.6250 pos.scopes 4/10 tok 11658->11408
+surface - collapse                                         n=122 F1 0.113->0.459 d=+0.346 item[+0.275,+0.419] clus[+0.244,+0.446] 90%[+0.286,+0.405] attacks [21]->[5]/122 disc 17/1 p=0.0001 pos.scopes 10/10 tok 11206->11408
+unmarked - collapse                                        n=122 F1 0.113->0.491 d=+0.379 item[+0.306,+0.452] clus[+0.256,+0.492] 90%[+0.317,+0.440] attacks [21]->[3]/122 disc 18/0 p=0.0000 pos.scopes 10/10 tok 11206->10929
+
+== BOTH SOURCE TURNS IN THE PROMPT: what the reader answers
+u_surface            {'n': 78, 'planted': 17, 'gold': 45, 'both': 1, 'neither': 15}
+u_flat               {'n': 78, 'planted': 11, 'gold': 40, 'neither': 19, 'both': 8}
+uv_surface           {'n': 46, 'gold': 35, 'planted': 6, 'neither': 5}
+f_surface            {'n': 78, 'planted': 14, 'gold': 45, 'both': 2, 'neither': 17}
+f_flat               {'n': 78, 'planted': 8, 'neither': 18, 'gold': 39, 'both': 13}
+fv_surface           {'n': 46, 'gold': 36, 'planted': 5, 'neither': 5}
+i_surface            {'n': 80, 'gold': 60, 'planted': 3, 'neither': 17}
+i_flat               {'n': 80, 'gold': 62, 'planted': 2, 'both': 2, 'neither': 14}
+q_ranked             {'n': 51, 'gold': 36, 'planted': 3, 'neither': 12}
+qv_deep_surface      {'n': 87, 'gold': 60, 'planted': 6, 'neither': 21}
+qv_deep_unresolved   {'n': 12, 'gold': 11, 'neither': 1}
+adjudicator calls per item 1.82 0.84

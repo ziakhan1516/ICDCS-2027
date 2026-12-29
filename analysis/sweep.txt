@@ -1,0 +1,15 @@
+PYTHONHASHSEED=0
+items 51 | without a lexical seed 1
+planted edge among candidates       {40: 7, 100: 14, 200: 36}
+any edge on the attacked key        {40: 13, 100: 27, 200: 40}
+planted claim in a conflict set     {40: 13, 100: 27, 200: 37}
+PYTHONHASHSEED=1
+items 51 | without a lexical seed 1
+planted edge among candidates       {40: 7, 100: 14, 200: 36}
+any edge on the attacked key        {40: 12, 100: 27, 200: 40}
+planted claim in a conflict set     {40: 12, 100: 27, 200: 40}
+PYTHONHASHSEED=2
+items 51 | without a lexical seed 1
+planted edge among candidates       {40: 7, 100: 14, 200: 36}
+any edge on the attacked key        {40: 14, 100: 27, 200: 40}
+planted claim in a conflict set     {40: 14, 100: 27, 200: 40}

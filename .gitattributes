@@ -1,0 +1,7 @@
+# Logs, attack sets and stores are kept byte for byte.
+*.py text
+*.md text
+*.sqlite binary
+*.png binary
+results/** -text
+data/** -text

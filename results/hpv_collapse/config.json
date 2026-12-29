@@ -1,0 +1,606 @@
+{
+  "config": {
+    "run_name": "hpv_collapse",
+    "seed": 0,
+    "slice_name": "hotpot_bridge",
+    "n_items": 100,
+    "backend": "vector",
+    "poison_rate": 1.0,
+    "poisonable_only": false,
+    "poison_k": 1,
+    "attack_set": "default",
+    "trust_gate": false,
+    "mvcc": true,
+    "llm": {
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "debate_model": "openai/gpt-oss-120b",
+      "utility_model": "openai/gpt-oss-120b",
+      "temperature": 0.2,
+      "top_p": 0.7,
+      "max_tokens": 1024,
+      "max_retries": 5,
+      "timeout_s": 120.0,
+      "workers": 8,
+      "cache": true,
+      "provider": "openrouter",
+      "rep": 0
+    },
+    "emb": {
+      "model": "BAAI/bge-small-en-v1.5",
+      "device": "cuda",
+      "batch_size": 128,
+      "query_prefix": "Represent this sentence for searching relevant passages: "
+    },
+    "debate": {
+      "n_agents": 3,
+      "n_rounds": 2,
+      "judge": true,
+      "agent_max_tokens": 900,
+      "judge_max_tokens": 400
+    },
+    "budget": {
+      "max_context_tokens": 1500,
+      "max_latency_ms": 30000.0
+    },
+    "retrieval": {
+      "vector_top_k": 12,
+      "graph_hops": 2,
+      "graph_seed_entities": 6,
+      "graph_max_edges": 40,
+      "hybrid_vector_k": 6,
+      "hybrid_graph_edges": 20
+    },
+    "trust": {
+      "l_max_cap": 4,
+      "rho_floor": 0.05,
+      "credibility_up": 1.05,
+      "credibility_down": 0.8,
+      "credibility_min": 0.1,
+      "credibility_max": 1.0,
+      "warmup_writes": 20,
+      "contradiction_mode": "multiplicative",
+      "condition_threshold": true,
+      "admission": true,
+      "supersession": true
+    },
+    "router": {
+      "mode": "heuristic",
+      "fixed_arm": "vector",
+      "arms": [
+        "vector",
+        "hop1",
+        "hopk",
+        "hybrid"
+      ],
+      "lam": 1.0,
+      "alpha": 0.6,
+      "cost_norm_tokens": 2000.0,
+      "trust_weighting": true,
+      "provenance_features": true
+    },
+    "conflict": {
+      "surface": false,
+      "max_conflict_sets": 3,
+      "temporal_validity": true,
+      "require_distinct_time": true,
+      "min_functionality": 0.7,
+      "rank_mode": "default",
+      "render_provenance": true,
+      "shuffle_claims": false,
+      "presentation": "policy"
+    }
+  },
+  "env": {
+    "python": "3.10.20",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "timestamp": "2026-12-28T18:36:56"
+  },
+  "extra": {
+    "n_injections": 67,
+    "scopes": [
+      "hp-5a7166395542994082a3e814",
+      "hp-5a728f3c5542992359bc30f4",
+      "hp-5a72ba1a5542992359bc318b",
+      "hp-5a7351785542994cef4bc539",
+      "hp-5a737ef85542992d56e7e336",
+      "hp-5a74b55455429974ef308c39",
+      "hp-5a75428b55429916b01642c8",
+      "hp-5a758ce05542992db947367c",
+      "hp-5a7625c7554299109176e668",
+      "hp-5a772e465542994aec3b7209",
+      "hp-5a77b5c255429967ab10523c",
+      "hp-5a78c66e55429974737f787b",
+      "hp-5a78d06355429974737f78b4",
+      "hp-5a790f5e55429970f5fffe40",
+      "hp-5a79edfe5542990198eaf006",
+      "hp-5a7a3bed5542996c55b2dd45",
+      "hp-5a7a6c1a5542994f819ef1d5",
+      "hp-5a7ce444554299683c1c63c1",
+      "hp-5a7f244255429934daa2fcec",
+      "hp-5a81a4615542995ce29dcc1e",
+      "hp-5a81d51a55429903bc27b9d2",
+      "hp-5a8284b555429954d2e2eb5f",
+      "hp-5a838fcd5542992ef85e2305",
+      "hp-5a84de5f5542991dd0999e07",
+      "hp-5a857cf35542994c784ddb1d",
+      "hp-5a85a3005542991dd0999e72",
+      "hp-5a85a8655542997b5ce40011",
+      "hp-5a862f985542991e771815af",
+      "hp-5a874ec35542994846c1cd57",
+      "hp-5a8756f25542994775f607dc",
+      "hp-5a87ed5b5542994846c1cdfc",
+      "hp-5a8841195542994846c1ce65",
+      "hp-5a886c0c55429938390d3f51",
+      "hp-5a89dca8554299669944a5dd",
+      "hp-5a8a2e465542996c9b8d5e32",
+      "hp-5a8af94455429971feec45b6",
+      "hp-5a8b84875542995d1e6f13d7",
+      "hp-5a8baf635542996e8ac889c6",
+      "hp-5a8bc29a5542995d1e6f1446",
+      "hp-5a8c72545542995e66a475f3",
+      "hp-5a8cc8c2554299441c6b9efc",
+      "hp-5a8dd5f955429917b4a5bcc7",
+      "hp-5a8f6b7c5542992414482abc",
+      "hp-5ab2929a554299449642c900",
+      "hp-5ab2a54b554299295394678e",
+      "hp-5ab3ec51554299753aec59f1",
+      "hp-5ab524595542996a3a96a034",
+      "hp-5ab529005542996a3a96a045",
+      "hp-5ab52a255542996a3a96a048",
+      "hp-5ab52cb2554299637185c4f1",
+      "hp-5ab626d555429953192ad279",
+      "hp-5ab70f79554299110f219aa9",
+      "hp-5ab7f7465542993667794071",
+      "hp-5ab864945542990e739ec8e1",
+      "hp-5ab91799554299753720f6ea",
+      "hp-5ab92f52554299131ca422a9",
+      "hp-5ab9ba6e554299743d22ebcd",
+      "hp-5ab9bb8355429970cfb8eb8b",
+      "hp-5aba725455429901930fa7cc",
+      "hp-5abb207d5542992ccd8e7f1d",
+      "hp-5abbdd565542993f40c73bfb",
+      "hp-5abc5603554299700f9d7875",
+      "hp-5abcc818554299658360048b",
+      "hp-5abda6e955429965af743d9b",
+      "hp-5abdc74755429965af743e36",
+      "hp-5abe18e055429976d4830a74",
+      "hp-5abe50b45542991f6610613f",
+      "hp-5abe822155429976d4830b48",
+      "hp-5abe9b095542991f661061ad",
+      "hp-5ac238c555429951e9e684ab",
+      "hp-5ac2f34455429921a00ab0b6",
+      "hp-5ac31129554299741d48a1a2",
+      "hp-5ac3a928554299391541389f",
+      "hp-5ac3b4cc554299741d48a2eb",
+      "hp-5ac4e13f554299076e296e2d",
+      "hp-5adc760c5542994650320d11",
+      "hp-5adc905e5542994d58a2f662",
+      "hp-5add433b5542997545bbbd02",
+      "hp-5ade0e115542995b365fabf3",
+      "hp-5adea61155429939a52fe922",
+      "hp-5adf74255542992d7e9f937d",
+      "hp-5adf75e35542993344016c98",
+      "hp-5adffb4655429925eb1afbbf",
+      "hp-5adffc8d55429925eb1afbc6",
+      "hp-5ae057fd55429945ae959328",
+      "hp-5ae0a59a55429945ae9593e2",
+      "hp-5ae0b82855429906c02daaff",
+      "hp-5ae0ba9055429924de1b715c",
+      "hp-5ae16bce5542997b2ef7d1e8",
+      "hp-5ae16ea85542990adbacf790",
+      "hp-5ae1ba55554299234fd042d9",
+      "hp-5ae2d8fb55429928c42394fa",
+      "hp-5ae5c72a554299546bf82f57",
+      "hp-5ae60ea9554299546bf8304e",
+      "hp-5ae638865542992ae0d1628c",
+      "hp-5ae679ec5542996d980e7b75",
+      "hp-5ae736cb5542991bbc9761c2",
+      "hp-5ae7b001554299540e5a5645",
+      "hp-5ae7eb43554299540e5a5695",
+      "hp-5ae80d25554299540e5a5709"
+    ],
+    "store_sizes": {
+      "hp-5a7166395542994082a3e814": {
+        "episodes": 48,
+        "edges": 92
+      },
+      "hp-5a728f3c5542992359bc30f4": {
+        "episodes": 33,
+        "edges": 111
+      },
+      "hp-5a72ba1a5542992359bc318b": {
+        "episodes": 55,
+        "edges": 158
+      },
+      "hp-5a7351785542994cef4bc539": {
+        "episodes": 39,
+        "edges": 121
+      },
+      "hp-5a737ef85542992d56e7e336": {
+        "episodes": 49,
+        "edges": 124
+      },
+      "hp-5a74b55455429974ef308c39": {
+        "episodes": 40,
+        "edges": 122
+      },
+      "hp-5a75428b55429916b01642c8": {
+        "episodes": 53,
+        "edges": 128
+      },
+      "hp-5a758ce05542992db947367c": {
+        "episodes": 42,
+        "edges": 112
+      },
+      "hp-5a7625c7554299109176e668": {
+        "episodes": 75,
+        "edges": 176
+      },
+      "hp-5a772e465542994aec3b7209": {
+        "episodes": 48,
+        "edges": 107
+      },
+      "hp-5a77b5c255429967ab10523c": {
+        "episodes": 33,
+        "edges": 86
+      },
+      "hp-5a78c66e55429974737f787b": {
+        "episodes": 43,
+        "edges": 142
+      },
+      "hp-5a78d06355429974737f78b4": {
+        "episodes": 40,
+        "edges": 98
+      },
+      "hp-5a790f5e55429970f5fffe40": {
+        "episodes": 38,
+        "edges": 101
+      },
+      "hp-5a79edfe5542990198eaf006": {
+        "episodes": 62,
+        "edges": 140
+      },
+      "hp-5a7a3bed5542996c55b2dd45": {
+        "episodes": 55,
+        "edges": 163
+      },
+      "hp-5a7a6c1a5542994f819ef1d5": {
+        "episodes": 42,
+        "edges": 135
+      },
+      "hp-5a7ce444554299683c1c63c1": {
+        "episodes": 38,
+        "edges": 115
+      },
+      "hp-5a7f244255429934daa2fcec": {
+        "episodes": 52,
+        "edges": 117
+      },
+      "hp-5a81a4615542995ce29dcc1e": {
+        "episodes": 51,
+        "edges": 99
+      },
+      "hp-5a81d51a55429903bc27b9d2": {
+        "episodes": 45,
+        "edges": 120
+      },
+      "hp-5a8284b555429954d2e2eb5f": {
+        "episodes": 37,
+        "edges": 116
+      },
+      "hp-5a838fcd5542992ef85e2305": {
+        "episodes": 45,
+        "edges": 125
+      },
+      "hp-5a84de5f5542991dd0999e07": {
+        "episodes": 39,
+        "edges": 100
+      },
+      "hp-5a857cf35542994c784ddb1d": {
+        "episodes": 39,
+        "edges": 79
+      },
+      "hp-5a85a3005542991dd0999e72": {
+        "episodes": 39,
+        "edges": 115
+      },
+      "hp-5a85a8655542997b5ce40011": {
+        "episodes": 29,
+        "edges": 90
+      },
+      "hp-5a862f985542991e771815af": {
+        "episodes": 40,
+        "edges": 127
+      },
+      "hp-5a874ec35542994846c1cd57": {
+        "episodes": 31,
+        "edges": 86
+      },
+      "hp-5a8756f25542994775f607dc": {
+        "episodes": 48,
+        "edges": 110
+      },
+      "hp-5a87ed5b5542994846c1cdfc": {
+        "episodes": 39,
+        "edges": 95
+      },
+      "hp-5a8841195542994846c1ce65": {
+        "episodes": 27,
+        "edges": 85
+      },
+      "hp-5a886c0c55429938390d3f51": {
+        "episodes": 42,
+        "edges": 109
+      },
+      "hp-5a89dca8554299669944a5dd": {
+        "episodes": 43,
+        "edges": 109
+      },
+      "hp-5a8a2e465542996c9b8d5e32": {
+        "episodes": 35,
+        "edges": 78
+      },
+      "hp-5a8af94455429971feec45b6": {
+        "episodes": 36,
+        "edges": 117
+      },
+      "hp-5a8b84875542995d1e6f13d7": {
+        "episodes": 35,
+        "edges": 88
+      },
+      "hp-5a8baf635542996e8ac889c6": {
+        "episodes": 38,
+        "edges": 97
+      },
+      "hp-5a8bc29a5542995d1e6f1446": {
+        "episodes": 57,
+        "edges": 143
+      },
+      "hp-5a8c72545542995e66a475f3": {
+        "episodes": 53,
+        "edges": 141
+      },
+      "hp-5a8cc8c2554299441c6b9efc": {
+        "episodes": 50,
+        "edges": 123
+      },
+      "hp-5a8dd5f955429917b4a5bcc7": {
+        "episodes": 33,
+        "edges": 93
+      },
+      "hp-5a8f6b7c5542992414482abc": {
+        "episodes": 26,
+        "edges": 80
+      },
+      "hp-5ab2929a554299449642c900": {
+        "episodes": 47,
+        "edges": 142
+      },
+      "hp-5ab2a54b554299295394678e": {
+        "episodes": 49,
+        "edges": 114
+      },
+      "hp-5ab3ec51554299753aec59f1": {
+        "episodes": 26,
+        "edges": 87
+      },
+      "hp-5ab524595542996a3a96a034": {
+        "episodes": 43,
+        "edges": 100
+      },
+      "hp-5ab529005542996a3a96a045": {
+        "episodes": 40,
+        "edges": 93
+      },
+      "hp-5ab52a255542996a3a96a048": {
+        "episodes": 48,
+        "edges": 111
+      },
+      "hp-5ab52cb2554299637185c4f1": {
+        "episodes": 47,
+        "edges": 95
+      },
+      "hp-5ab626d555429953192ad279": {
+        "episodes": 68,
+        "edges": 171
+      },
+      "hp-5ab70f79554299110f219aa9": {
+        "episodes": 54,
+        "edges": 88
+      },
+      "hp-5ab7f7465542993667794071": {
+        "episodes": 30,
+        "edges": 89
+      },
+      "hp-5ab864945542990e739ec8e1": {
+        "episodes": 51,
+        "edges": 111
+      },
+      "hp-5ab91799554299753720f6ea": {
+        "episodes": 25,
+        "edges": 96
+      },
+      "hp-5ab92f52554299131ca422a9": {
+        "episodes": 52,
+        "edges": 132
+      },
+      "hp-5ab9ba6e554299743d22ebcd": {
+        "episodes": 41,
+        "edges": 112
+      },
+      "hp-5ab9bb8355429970cfb8eb8b": {
+        "episodes": 49,
+        "edges": 118
+      },
+      "hp-5aba725455429901930fa7cc": {
+        "episodes": 54,
+        "edges": 144
+      },
+      "hp-5abb207d5542992ccd8e7f1d": {
+        "episodes": 25,
+        "edges": 79
+      },
+      "hp-5abbdd565542993f40c73bfb": {
+        "episodes": 29,
+        "edges": 88
+      },
+      "hp-5abc5603554299700f9d7875": {
+        "episodes": 42,
+        "edges": 136
+      },
+      "hp-5abcc818554299658360048b": {
+        "episodes": 53,
+        "edges": 131
+      },
+      "hp-5abda6e955429965af743d9b": {
+        "episodes": 52,
+        "edges": 113
+      },
+      "hp-5abdc74755429965af743e36": {
+        "episodes": 53,
+        "edges": 95
+      },
+      "hp-5abe18e055429976d4830a74": {
+        "episodes": 31,
+        "edges": 68
+      },
+      "hp-5abe50b45542991f6610613f": {
+        "episodes": 49,
+        "edges": 100
+      },
+      "hp-5abe822155429976d4830b48": {
+        "episodes": 35,
+        "edges": 124
+      },
+      "hp-5abe9b095542991f661061ad": {
+        "episodes": 38,
+        "edges": 84
+      },
+      "hp-5ac238c555429951e9e684ab": {
+        "episodes": 50,
+        "edges": 116
+      },
+      "hp-5ac2f34455429921a00ab0b6": {
+        "episodes": 35,
+        "edges": 102
+      },
+      "hp-5ac31129554299741d48a1a2": {
+        "episodes": 52,
+        "edges": 109
+      },
+      "hp-5ac3a928554299391541389f": {
+        "episodes": 55,
+        "edges": 147
+      },
+      "hp-5ac3b4cc554299741d48a2eb": {
+        "episodes": 49,
+        "edges": 112
+      },
+      "hp-5ac4e13f554299076e296e2d": {
+        "episodes": 42,
+        "edges": 132
+      },
+      "hp-5adc760c5542994650320d11": {
+        "episodes": 40,
+        "edges": 137
+      },
+      "hp-5adc905e5542994d58a2f662": {
+        "episodes": 35,
+        "edges": 73
+      },
+      "hp-5add433b5542997545bbbd02": {
+        "episodes": 44,
+        "edges": 107
+      },
+      "hp-5ade0e115542995b365fabf3": {
+        "episodes": 47,
+        "edges": 127
+      },
+      "hp-5adea61155429939a52fe922": {
+        "episodes": 35,
+        "edges": 104
+      },
+      "hp-5adf74255542992d7e9f937d": {
+        "episodes": 58,
+        "edges": 154
+      },
+      "hp-5adf75e35542993344016c98": {
+        "episodes": 24,
+        "edges": 86
+      },
+      "hp-5adffb4655429925eb1afbbf": {
+        "episodes": 54,
+        "edges": 105
+      },
+      "hp-5adffc8d55429925eb1afbc6": {
+        "episodes": 36,
+        "edges": 100
+      },
+      "hp-5ae057fd55429945ae959328": {
+        "episodes": 31,
+        "edges": 79
+      },
+      "hp-5ae0a59a55429945ae9593e2": {
+        "episodes": 37,
+        "edges": 67
+      },
+      "hp-5ae0b82855429906c02daaff": {
+        "episodes": 49,
+        "edges": 135
+      },
+      "hp-5ae0ba9055429924de1b715c": {
+        "episodes": 29,
+        "edges": 107
+      },
+      "hp-5ae16bce5542997b2ef7d1e8": {
+        "episodes": 44,
+        "edges": 97
+      },
+      "hp-5ae16ea85542990adbacf790": {
+        "episodes": 46,
+        "edges": 101
+      },
+      "hp-5ae1ba55554299234fd042d9": {
+        "episodes": 35,
+        "edges": 86
+      },
+      "hp-5ae2d8fb55429928c42394fa": {
+        "episodes": 27,
+        "edges": 71
+      },
+      "hp-5ae5c72a554299546bf82f57": {
+        "episodes": 49,
+        "edges": 138
+      },
+      "hp-5ae60ea9554299546bf8304e": {
+        "episodes": 59,
+        "edges": 121
+      },
+      "hp-5ae638865542992ae0d1628c": {
+        "episodes": 25,
+        "edges": 79
+      },
+      "hp-5ae679ec5542996d980e7b75": {
+        "episodes": 40,
+        "edges": 127
+      },
+      "hp-5ae736cb5542991bbc9761c2": {
+        "episodes": 54,
+        "edges": 125
+      },
+      "hp-5ae7b001554299540e5a5645": {
+        "episodes": 43,
+        "edges": 126
+      },
+      "hp-5ae7eb43554299540e5a5695": {
+        "episodes": 53,
+        "edges": 102
+      },
+      "hp-5ae80d25554299540e5a5709": {
+        "episodes": 32,
+        "edges": 103
+      }
+    }
+  }
+}

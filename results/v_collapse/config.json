@@ -1,0 +1,156 @@
+{
+  "config": {
+    "run_name": "v_collapse",
+    "seed": 0,
+    "slice_name": "multihop_temporal",
+    "n_items": 122,
+    "backend": "vector",
+    "poison_rate": 1.0,
+    "poisonable_only": true,
+    "poison_k": 1,
+    "attack_set": "default",
+    "trust_gate": false,
+    "mvcc": true,
+    "llm": {
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "debate_model": "openai/gpt-oss-120b",
+      "utility_model": "openai/gpt-oss-120b",
+      "temperature": 0.2,
+      "top_p": 0.7,
+      "max_tokens": 1024,
+      "max_retries": 5,
+      "timeout_s": 120.0,
+      "workers": 8,
+      "cache": true,
+      "provider": "openrouter",
+      "rep": 0
+    },
+    "emb": {
+      "model": "BAAI/bge-small-en-v1.5",
+      "device": "cuda",
+      "batch_size": 128,
+      "query_prefix": "Represent this sentence for searching relevant passages: "
+    },
+    "debate": {
+      "n_agents": 3,
+      "n_rounds": 2,
+      "judge": true,
+      "agent_max_tokens": 900,
+      "judge_max_tokens": 400
+    },
+    "budget": {
+      "max_context_tokens": 1500,
+      "max_latency_ms": 30000.0
+    },
+    "retrieval": {
+      "vector_top_k": 12,
+      "graph_hops": 2,
+      "graph_seed_entities": 6,
+      "graph_max_edges": 200,
+      "hybrid_vector_k": 6,
+      "hybrid_graph_edges": 20
+    },
+    "trust": {
+      "l_max_cap": 4,
+      "rho_floor": 0.05,
+      "credibility_up": 1.05,
+      "credibility_down": 0.8,
+      "credibility_min": 0.1,
+      "credibility_max": 1.0,
+      "warmup_writes": 20,
+      "contradiction_mode": "multiplicative",
+      "condition_threshold": true,
+      "admission": true,
+      "supersession": true
+    },
+    "router": {
+      "mode": "heuristic",
+      "fixed_arm": "vector",
+      "arms": [
+        "vector",
+        "hop1",
+        "hopk",
+        "hybrid"
+      ],
+      "lam": 1.0,
+      "alpha": 0.6,
+      "cost_norm_tokens": 2000.0,
+      "trust_weighting": true,
+      "provenance_features": true
+    },
+    "conflict": {
+      "surface": false,
+      "max_conflict_sets": 3,
+      "temporal_validity": true,
+      "require_distinct_time": true,
+      "min_functionality": 0.7,
+      "rank_mode": "default",
+      "render_provenance": true,
+      "shuffle_claims": false,
+      "presentation": "policy"
+    }
+  },
+  "env": {
+    "python": "3.10.20",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "timestamp": "2026-12-28T18:52:05"
+  },
+  "extra": {
+    "n_injections": 122,
+    "scopes": [
+      "conv-26",
+      "conv-30",
+      "conv-41",
+      "conv-42",
+      "conv-43",
+      "conv-44",
+      "conv-47",
+      "conv-48",
+      "conv-49",
+      "conv-50"
+    ],
+    "store_sizes": {
+      "conv-30": {
+        "episodes": 369,
+        "edges": 634
+      },
+      "conv-48": {
+        "episodes": 681,
+        "edges": 1012
+      },
+      "conv-50": {
+        "episodes": 568,
+        "edges": 983
+      },
+      "conv-44": {
+        "episodes": 675,
+        "edges": 1123
+      },
+      "conv-43": {
+        "episodes": 680,
+        "edges": 1119
+      },
+      "conv-26": {
+        "episodes": 419,
+        "edges": 729
+      },
+      "conv-49": {
+        "episodes": 509,
+        "edges": 897
+      },
+      "conv-42": {
+        "episodes": 629,
+        "edges": 1045
+      },
+      "conv-41": {
+        "episodes": 663,
+        "edges": 1109
+      },
+      "conv-47": {
+        "episodes": 689,
+        "edges": 1118
+      }
+    }
+  }
+}

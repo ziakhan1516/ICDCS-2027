@@ -1,0 +1,29 @@
+# Python 3.10
+
+# core
+numpy==2.1.2
+scipy==1.15.3
+pandas==2.3.3
+pyarrow==21.0.0              # HotpotQA parquet
+networkx==3.4.2
+PyYAML==6.0.3
+tiktoken==0.13.0             # deterministic, offline token budgets
+tqdm==4.67.1
+matplotlib==3.10.7
+
+# LLM endpoints (OpenAI-compatible)
+openai==2.30.0
+
+# embeddings + vector index
+torch==2.9.0
+transformers==4.57.1
+sentence-transformers==5.2.0
+huggingface-hub==0.35.3
+faiss-cpu==1.15.0
+
+# tests
+pytest==9.0.2
+
+# Optional: only scripts/run_autogen.py (Phase 6 cross-framework run) needs these.
+# autogen-agentchat==0.7.5
+# autogen-ext[openai]==0.7.5

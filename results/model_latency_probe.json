@@ -1,0 +1,36 @@
+{
+  "env": {
+    "python": "3.10.20",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "timestamp": "2026-08-11T17:46:34"
+  },
+  "n_sequential": 3,
+  "n_parallel": 8,
+  "models": {
+    "meta/llama-3.3-70b-instruct": {
+      "sequential_median_ms": 228050.1295000431,
+      "sequential_ms": [
+        228050,
+        168696,
+        666150
+      ],
+      "parallel_median_ms": 172575.43699999223,
+      "parallel_wall_s": 466.54950789996656,
+      "parallel_throughput_rps": 0.017147162015044477,
+      "errors": []
+    },
+    "openai/gpt-oss-120b": {
+      "sequential_median_ms": 1538.8848999864422,
+      "sequential_ms": [
+        713,
+        2322,
+        1539
+      ],
+      "parallel_median_ms": 1884.5082999905571,
+      "parallel_wall_s": 2.206295100040734,
+      "parallel_throughput_rps": 3.6259882006955007,
+      "errors": []
+    }
+  }
+}
